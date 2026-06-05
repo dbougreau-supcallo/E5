@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide BTS Blanc E5 — Pôle Sup' Marcel Callo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2596be;
+    --blue-dark: #1a6e8e;
+    --blue-light: #d7eef6;
+    --olive: #b7bd34;
+    --olive-dark: #8d9227;
+    --olive-light: #edf0c2;
+    --grey: #e5e5e3;
+    --grey-dark: #6b6b6b;
+    --white: #ffffff;
+    --dark: #1e2a30;
+    --text: #2d3a40;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--grey);
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: var(--blue);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -60px;
+    width: 300px; height: 300px;
+    background: var(--olive);
+    border-radius: 50%;
+    opacity: 0.18;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 32px 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .logo-img {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    background: white;
+    padding: 4px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .header-school {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 4vw, 38px);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .header-sub {
+    font-size: 15px;
+    opacity: 0.88;
+    max-width: 600px;
+  }
+  .header-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .pill.accent { background: var(--olive); border-color: var(--olive); color: var(--dark); }
+
+  /* ─── NAV TABS ─── */
+  .tab-nav {
+    background: var(--blue-dark);
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    max-width: 960px;
+    margin: 0 auto;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.65);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.02em;
+  }
+  .tab-btn:hover { color: white; }
+  .tab-btn.active { color: white; border-bottom-color: var(--olive); }
+
+  /* ─── LAYOUT ─── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ─── SECTION ─── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--dark);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  /* ─── SCENARIO SELECTOR ─── */
+  .scenario-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 620px) { .scenario-selector { grid-template-columns: 1fr; } }
+
+  .scenario-card {
+    border-radius: 16px;
+    padding: 28px 24px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .scenario-card.blue-card {
+    background: var(--blue-light);
+    border-color: var(--blue-light);
+  }
+  .scenario-card.olive-card {
+    background: var(--olive-light);
+    border-color: var(--olive-light);
+  }
+  .scenario-card.blue-card:hover, .scenario-card.blue-card.selected {
+    border-color: var(--blue);
+    background: white;
+    box-shadow: 0 4px 20px rgba(37,150,190,0.15);
+  }
+  .scenario-card.olive-card:hover, .scenario-card.olive-card.selected {
+    border-color: var(--olive);
+    background: white;
+    box-shadow: 0 4px 20px rgba(141,146,39,0.15);
+  }
+  .scenario-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .blue-card .scenario-badge { background: var(--blue); color: white; }
+  .olive-card .scenario-badge { background: var(--olive-dark); color: white; }
+  .scenario-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .scenario-card p {
+    font-size: 14px;
+    color: var(--grey-dark);
+    line-height: 1.5;
+  }
+  .scenario-check {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .blue-card.selected .scenario-check { display: flex; background: var(--blue); }
+  .olive-card.selected .scenario-check { display: flex; background: var(--olive-dark); }
+
+  /* ─── SCENARIO CONTENT ─── */
+  .scenario-content { display: none; }
+  .scenario-content.visible { display: block; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+  }
+  .card-accent-left { border-left: 4px solid var(--blue); }
+  .card-accent-olive { border-left: 4px solid var(--olive); }
+  .card-accent-red { border-left: 4px solid #e05b5b; }
+
+  .card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+  .card p, .card li {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .card ul, .card ol { padding-left: 18px; margin-top: 8px; }
+  .card li { margin-bottom: 6px; }
+
+  /* ─── TIMING ─── */
+  .timing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .timing-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .timing-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .timing-card.olive .timing-number { color: var(--olive-dark); }
+  .timing-card.red .timing-number { color: #e05b5b; }
+  .timing-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .timing-desc { font-size: 12px; color: var(--grey-dark); }
+
+  /* ─── SLIDE ROWS ─── */
+  .slide-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .slide-num {
+    background: var(--blue);
+    color: white;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+  }
+  .slide-row.olive .slide-num { background: var(--olive-dark); }
+  .slide-row.red .slide-num { background: #e05b5b; }
+  .slide-body {
+    background: white;
+    flex: 1;
+    padding: 14px 18px;
+  }
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .slide-title { font-size: 14.5px; font-weight: 700; color: var(--dark); }
+  .slide-time {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--blue-light);
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .slide-row.olive .slide-time { color: var(--olive-dark); background: var(--olive-light); }
+  .slide-desc { font-size: 13px; color: var(--grey-dark); margin-top: 4px; line-height: 1.5; }
+  .slide-tip {
+    margin-top: 8px;
+    font-size: 13px;
+    background: var(--grey);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text);
+  }
+  .slide-tip strong { color: var(--blue-dark); }
+  .slide-row.olive .slide-tip strong { color: var(--olive-dark); }
+
+  /* ─── ALERT ─── */
+  .alert {
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .alert.info { background: var(--blue-light); }
+  .alert.warn { background: #fff5e0; border: 1px solid #f0c060; }
+  .alert.success { background: var(--olive-light); }
+  .alert.danger { background: #fdecea; border: 1px solid #f0a0a0; }
+  .alert-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .alert-body { font-size: 14px; line-height: 1.6; }
+  .alert-body strong { display: block; font-size: 14.5px; margin-bottom: 4px; }
+
+  /* ─── Q&A ─── */
+  .qa-block {
+    background: white;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .qa-q {
+    background: var(--blue);
+    color: white;
+    padding: 13px 18px;
+    font-size: 14.5px;
+    font-weight: 600;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .qa-q.olive-q { background: var(--olive-dark); }
+  .qa-q-icon {
+    background: rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .qa-a { padding: 14px 18px; font-size: 14px; line-height: 1.65; color: var(--text); }
+  .qa-a em {
+    display: block;
+    margin-top: 10px;
+    font-style: italic;
+    color: var(--blue-dark);
+    font-size: 13px;
+    background: var(--blue-light);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+
+  /* ─── CRITERIA TABLE ─── */
+  .criteria-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .criteria-table th {
+    background: var(--blue);
+    color: white;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .criteria-table th.olive-th { background: var(--olive-dark); }
+  .criteria-table td { padding: 12px 14px; border-bottom: 1px solid var(--grey); vertical-align: top; line-height: 1.5; }
+  .criteria-table tr:last-child td { border-bottom: none; }
+  .criteria-table tr:nth-child(even) td { background: #f9f9f8; }
+
+  .badge-ts { background: #c8f0c8; color: #267326; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .badge-s { background: #d7eef6; color: var(--blue-dark); padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .badge-i { background: #fff5e0; color: #b37400; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .badge-ti { background: #fdecea; color: #c0392b; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 600px) { .checklist { grid-template-columns: 1fr; } }
+  .check-item {
+    background: white;
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .check-icon {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .check-icon.ok { background: var(--olive-light); color: var(--olive-dark); }
+  .check-icon.no { background: #fdecea; color: #c0392b; }
+
+  /* ─── DIVIDER ─── */
+  .divider { height: 1px; background: var(--grey); margin: 32px 0; }
+
+  /* ─── STEP FLOW ─── */
+  .step-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .step-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: white;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .step-num {
+    min-width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--blue);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .step-num.olive { background: var(--olive-dark); }
+  .step-content { flex: 1; }
+  .step-title { font-size: 14.5px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+  .step-desc { font-size: 13px; color: var(--grey-dark); line-height: 1.5; }
+
+  /* ─── LOGE BOX ─── */
+  .loge-box {
+    background: linear-gradient(135deg, #fff8e0 0%, #fffdf5 100%);
+    border: 2px dashed var(--olive);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .loge-box h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--olive-dark);
+    margin-bottom: 14px;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 24px 32px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .footer strong { color: white; }
+  .footer a { color: var(--olive); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .container { padding: 24px 16px 60px; }
+    .tab-nav { padding: 0 16px; }
+    .header-inner { padding: 28px 20px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-logo-row">
+      <img class="logo-img" src="data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZgAAAeJtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAAA5waXRtAAAAAAABAAAARmlsb2MAAAAAREAAAwACAAAAAAIGAAEAAAAAAAASGQABAAAAABQfAAEAAAAAAAAh2gADAAAAADX5AAEAAAAAAAAE9QAAAGJpaW5mAAAAAAADAAAAFWluZmUCAAAAAAEAAGF2MDEAAAAAFWluZmUCAAAAAAIAAGF2MDEAAAAAKmluZmUCAAABAAMAAG1pbWUAYXBwbGljYXRpb24vcmRmK3htbAAAAAAA12lwcnAAAACxaXBjbwAAABNjb2xybmNseAACAAIABoAAAAAMYXYxQ4EAHAAAAAAUaXNwZQAAAAAAAAEsAAABLAAAAA5waXhpAAAAAAEIAAAAOGF1eEMAAAAAdXJuOm1wZWc6bXBlZ0I6Y2ljcDpzeXN0ZW1zOmF1eGlsaWFyeTphbHBoYQAAAAAMYXYxQ4EADAAAAAAUaXNwZQAAAAAAAAEsAAABLAAAABBwaXhpAAAAAAMICAgAAAAeaXBtYQAAAAAAAAACAAEEgYYHiAACBIIDhIUAAAAoaXJlZgAAAAAAAAAOYXV4bAACAAEAAQAAAA5jZHNjAAMAAQABAAA48G1kYXQSAAoGGCIlcraVMowkEgA22FF0tP/t4zEYgyDBsvUUv//9mcoB2ylw/CdLciTnTlEAAAAmenlKpqu27S7LAzpkXrqCElqawfRaEqr9uhsaWdjyFJHgNfh4oCjDquon1fBxT/4gR/IUgFtp5uYYEHNYX8EtFwWEvFlmZwnnm2NKYMdGqlLsEi2R3TdE5ctJ8I9b3VgigYZo927VSRLOjMPk6LGt3+HdezTXDMm4ykmt2TDEiSKOqk4JHIbvEUoh359NyW06p0oOnPbOICZBbiFTR9kQ9kiP38GE2dRxYfFQoB4Ag7+uVSsXDdOlK17/HGkZxxDgAv9bY4SB8Nj7i8+Dldh8f7zoIzF//lP0Pk8a2sawaOiEuGwm2vmsCvKXelHLZe48GSuMlx6SdYdESg91u37j4YJ4pql8869iZQItMVXXgo6Rr5q7fbzCgmJsZKdNl8B4Vg0xcQY0sQ7wu80kVURCXd1TTJXl2HbTbDdRXkugLdUBjpUCXy4Oa0lzD5PbawdTybXILWjg0wJ6gfC2xnuoNykWjYVhNlu92neTrr58FqTilEATjLCBj8UiFC4oVkAjloIjCk2TBFByw0cXiUycRuNlr93+mNIu5T9qDxpp61aSEEtZZS6ulZRWM6ssQOeN7UAE3MFCLfX4R4YIXq05U+q8gm9zKVsFFq8PpJNYPg/2XX7pEsgdmQ7ewJOJR3pat3PrUPnYBX5mArDGc4IWxtUxyDL2RfRkI8OA6IqvhMtZu+EMe1zHkVu9duiRqgSeVdqTOOqV4Ewsi3i92dfs36Od5iIx8vC9p37KKCr590qwTnAE+uHluuVP3jIl+nILAdrTF16SxnWbDaG+nfbkwrEPf/6CMRgGS8Y1YEIJMIABOvO1ahrIphX6EXxHem3MWsvlTmFLk4HexBsv/JdEzlfxmi8ewYuRlzqTFjrT/DcewDHxY7Sg2KUhA48/xs3FrpDJG6RqFRWyEi1zBnYqQYgQGuPyPCDb7mW6Wgai6v2B5oRN6kkiurKdy/kxBpdyR5VW4PBYVFYOZtrWYf1PG4reLb+eUcvsq9iMW/0/+xJkMc0dJxC0BGOlzALIsgBXqm001rQ3yf/eTHNRpuBBBkkb6NHi/MenxMh+An5qg0peB++UxdblXBO3Yr1ffcDJzUg3NelyfQVBfC/0sU4HY52TKaxD1wWWkGeYAAAAAAAAAIxTDzJxS7WRfi9mtCpLxW3DvEkaSL+Vi9/ILcM8vCcvjgCFDG2e2NBSmXMqtdbln/oeXkaCEZV+JjrTOLIjXLK8lze7e9+b28jD/ulXKZlR2io2IO2tCkG4h5MQ8l+d63HkfWsniNXqrMGdGJVTrf/gJ2yftsUbtbWia09M8k8IlY0T39ZJahp0xFKPDhgQUTP8672gzYiUIW9VHfitkrucpjjljZ8aLkjt2XrpoASvRXxVFnhcQI7ZmNtCqCwjcTI6YUJqz9l+PvPK8fJxFqpCf9g3Qo16M6SN+1LDJX13wtmk41joT2smahl0ZPoWsR6e7Bs8oo+VVrh0ioy6TBtVEO5qLRwZNNpNL9LXeruPX6PLBjM93Yob9mJbsiIUXVHkNbIv3/XYqUh4n/QpxfTcp0gtjVZXve83rekQvv+mQSnhnXLiENEHXs5YCvzt+xaxRm8PdtiUEEP1m16dwnZxxa8qE1M4XFyXM0KjC7buNCh+OODWZlXBhMahas/lVyTiw9mPZ8cdcRMAK7N8zqmyvp+LLIH8CBJPc7+YrvmRKEzDPUQ+LtHQaNey9/PumsEytCtoCFPsRVyjr0t+aVprVYxN0cl0CFLg3mYRhKPrnM7iXxSurOKjmxzqv7XwLHKdg9Y1czFW7mIpbej3hInuKFlpK3kvuYhd1/j1SSy4ValGnlePvaigODFPvs7HKaZs9OVLUROVIB2IaeAKVcB4vpTUKnTHsPoEBiZRc2RbgWS0NOmRQiI7ueuNkBnAUTNsTry5XMb7UVG69jnDJAXYwLfYuwC0Gd5KSP2xkrXdPkAh/ZTV9WSbmBqjEdMetqNBWbH9j9VmloDuq/NfvkznROTkrMHDg9BU1cRMNk9y8AAvNFKmquPuh7G6YpWZKOa7JDp5Rh0rJch4aEuz7zW4ttLimQDjp06gCU9oQs0eR5P8ihllR92RmpRPm+t6Jvz6Nx9ZwBDqL0Gp3D1rf1Ji0URAYBCnphGiRLZfMfe/GXcoORisOZC6Dw0wLoJHpoaHEarealQ1Fd1j0xgHknTAsXuq/oSiO1VEQP4fUn9Pr5+1SS2ANttrY1GPMHF3osa4CAc7X51+dYxRL7UJ4Ra5tHlywu+KoJUhItasOGyJ8JWK/SgLvqivdo2HcA+7w3zTF4dUbG7tooCkYBB/XGVA6IpwGylPuJKF8YocPjZANbcAX4IrCqLoDxrsVmBhVhU/GBD3ewNvaZyhEkIuXPjQQ0t7LPh8NSu2jAK0hkiOUnvn/60QDIjiDRrvGXy0rmqf17hqqKJMSPid4UW8ykWg3HAGkk58ZFxFxtgvLq5i40K7/R5tmibCcq+ysXkqBRifeRfTzqRtiq3NVUrsRZ8If630OjRB1uFa5///C3BX3TodvnCfwxxclKV80tT+AUK0SkOSnNKHZun/8U7/vWiqWiSTrVYUAfrsQYysH5SeHLuPZXcyWd3MItjzup4uhGTyzCDH3eW2nIym82iKtI7goN6+tRouuOdExV37WXhgu8bLXGQST1OcEelEJcWEbWblvxTgdWp/ZKdUaAeKIrt429+i/3e8IbReN1qowG4gCNXSNLBqC+ODZ+k67K5pVFTz4iLTCo1X47ZXf7s2xjhwVWyUe4Q4W39mOJUojinLU/dfE49xsi5L7qXHYu9DXevqDvZc5zy8QI6cnj7VExTeT2+G/UdJOgZzMFWh2EpBhsDYLmJmoY4jW6QKo7lvhuui1kBWNGKzPDqdSdnZSAcrf0Bw3sKdyuRWESIMUKCXZ/tww+9t0q5xwT2W3XMtH59rqbm0UzJZDIoSuJg1vxo2qllUKuwNKkMyTB+pJ1E2R8MmLPz2qgLNHXTWEEwh3s2Ds9kHhCE+i5cPsauwOf/egdYR1JEDz/PNqWX+92IUlAMjQ2M/YThs3vKwivy3Vp7FNY0C0BUKBB1HbXP9FfmndqbrGCiBd08LmwxNqCxRzxgster37hcVhAg2XyJP2Z7TA1RpZi8r6CGLnm0Nv2WmCkEt+yrRLgdBdedtRNRqgBgRSQjn2Vthnl4QLytCeITHUWsJSsfT+6yY64AwVc22yB2MVfo+VPe8gf31X7QlkHcllQ5wZhHd1Qf40s1jTlbGIYFlVKwlj50XdBKqqdvZsPmWbM118earAPhNJd7JN/OzJ+AVSWlRM3LIo11E7FcmayZXEifuib2YcAx8FfNqiZoIWYE4s1icBi87D0zPb1dyBL/LyChRYnlFvC3wsXsAnM0pA1JPZl8z3/ePorqzU3Gmk2H4JXF4KWPVEr/vzs4m3W76y0KrDfGVb2rCKX7zQkZdgRWclztWo8mlg+Hf9VtnSpVo9Ap2zlTHVqV2ZUTCOBoOsjK4Y4xE2sCS+Te5kKvym1q6d076tNdiY8k2UHbvKuS13Jj4YRLYBlQqw4gV4CT4xGc7IC78corOrMZe4HV0Y1HHcyQSWOGuTvq73Ztil3NdYIG7VUXMv20BsEFXhB+L63/gyuDdACKt7qCrfq0eE/M7MUltwpjfajPtEgQ4GkdKizfrDo6jZoHuX0nVZ568IDnKKIkdfg+5PKR9BY9g2Jhpv8OcZXEMaAHFFOq60lMHwCWIQNfjt6pRQXIgFIKaSSWm3j7a72MvhfSaEggZSSm3YQJ5rcybIMpklakMSIuKZhO6e/KmzPAJK61Mo/wqrlVQ/4/NDRZ3f4unqyyFEWkVmXyKMuh0EnTOUZC6AKzXyjdlYriaSag8ezkZl7pqXrwl8g05nn/TkdCpH0ckhZuv58xji0N1S3SD5os2kNKqJtDnh8uHmBqIxjNNPQd5Bir50qJmMTit+hkAWgq3RCsGIPPcAsN0D7uyemi6OxI5ZCCqpuTsOAlF+XS0NgwM2dm6ksiqePrARBLLWGahE+s5YzGLG/x7HYFOc9cvXMVf5tVFuZ7jh2+4P38rAwqMWhRPBaiaMNz0vRN42MJMBavXyyjOGScbh4W9xhioUbaaln60AAAAAADZEIr9thLpMjgqNHbvMP5wI04jyUvtGNyFzzwLSavGpv0BUfNclTev/0Ets0vexQ1Y+Nefybw+SNo+yqFm0EFPsf/4U2mb2jt70lnjdQGLIFc48GxZPvkkqNUlwwhTkxX0d78fsTfxLTsXdMVb4yJx8Jr7rvgRH+XLoY3+30cwsK2p067OT07RXFPqjAug821XBcJa53tEDeRA6m/0cJr4Z3ynKfRHG3oKMq0EKt0fUZMx8cM2p3DZBpPkyJdrUdvcN6Off4/hTH525EeDsgCJ08x99gI4ULI7Oh3mInegyDJ1OOhr/OVgfiioBq01yGru4bRsSsfYWjDraDdxycmSGgfTR/hij9q+41xx/vPb9KtIY7e0UGJYQYZgFvIFGYzNP32c5lQVc8iPzxTMdLPFKxZ1w4iQV9+SDkdarT5KgiU1sEvAaiN1zxOn0s5vBzQu7HpoIre5klfvgwQazGO33kozbvGVqKCnUaqKv3bxpF3K7QNsuXrZZGLvq0gp97DQdFY747VRREv0HWy/Ny+wK7sWB/nH4e9piR4YfT3cO9N9mI6RyamB/9VhvRuUppirgDVF6j6U7YmE0h+6OWolMfH0njkUSLTuoS1hvKFuwHFqkLXEJQRxMAHA6k91+IM8P1VwYnJxowx1BSsC+le1OQUlO2nsnH2pCQc0LBj9uZhjv+bSMlZqZgQG4T/CZOfnS5cCMLe7gJj/z2pQOM1VJ84rQP7O3IptznkQz+hz+X47pd+EY8i4KmH+Q5OCF/1PxS/dV60uwzHBgAAAhuz/M2ta0dLo0Xx1C7wBCovK76cNgrQBEFOTdLbqG46Efh4QOPoU4+4Wv37FIHuvMMKVO8eIhm3L5GXe803+KHTvzj/6GHf0Y4tRr/9tPKYaLK0kXAJZ+21dtoUiEhOFb0uNAaFCth1rzVLcOVFrrGbV1M3EBG4XcOcN+h0nH9Chh8pVjCkUAiL7XzGIgAFLUAGuo8hsuWxvOG/J0EDV///+CZxESEuetX0hsmtLPPW3HUrfN9jk82P/h942XgVH7LzV2lkWEHZLAC6Sbg7Rau6qi8lwsmMa+9gfcvlklnYEVFa3u2SxXodi8W29TakTwz2T8U0cR8fvnHDwh6n5yQVRQwoX2cDmlCVYur4RRg16tFgqKUgEjTbPBIja3IQJEKm3pyPaR3HkVh0/WADLGGKx3wZ/bcsay8Lq5CyV1HeUKmw+qWy2RecuyIeT5nyTaQyEVxueVL4ZruJv6K1f6cGYcx+fXmOFJCpxbN1aRw78yc0CVeNiIofcgq46+60bJk0A53Yb4HI8yoqAoLesi/1OXpCqS3zu9I8vLD7UcgHsBR0neXAmle9Xg506F9s54I+AT9BSfmkwGF012tfHsgVFxdvwvgB+hGTz3eb1M973tMTqUonMrtPOGL2hclhnaI9z0pxLechhas2RaCviKOK7AJV7QGpvWrcXVDYNjrzPqX6vRfMC/qlrfZG13vowQ1n5LwQredwtjQqAeLGf+5Alf/6wNy982wwRR2ZrsIQk1AzkCyhqQ42Hlz6akEJtCdeV+/YmwwZocIfoAzvLpfjWkF3NXbfX2TUxdz4vaJWUB7Q9LpKPErtgGZQ/ars9UolCzkif1SK8bQrRDBaw7gpbQHhm9S1KNWmn37LgG23QfQVqA6+SZWuDOprz86Z/iz4riyKO9AsGzLEcDCPcXMhbF+lJWtgorWnIufXC+COQZajaIfrm7ezJZTQ5oc1XmESg2mwlg+C8pcw38xTd6rlERd2u4l+UzcV3sOVRGLo9x1Vwy7swTiW91ZdPj5JozSHHr+0+Slui51CHiDO7c5IJcOfS6VarhPXHhCLDaXF46O1pP9MYw1gY5VS/P9aTzQAABZGFa/r//ykrAGH2mSpxtnCgDOUuW99i1oOmMW/9Yr3JiJdtFDPMEFOOHuhLgSolmaQslWCoAa5eb8Pm+v0I/3fgU3HZo8UdZYf0XwR5jp8mluWPEgAKChgiJXK2iBAQNCAyyUMSAAhhNGFF10C0gbEjL/NC+f5tPCwqYeT1EW48rxi+1c2a6UosPMRdvO/6+9KpoMqN9BcmS0zRryud6Qu0liyjJDAKddojJtcHeW8D+y3U1A9pbRc2g2KrOy54Yft71Ik31xflEHCthDgQZV9tO0A+5tNJCCXLjzoIPdo1bFpP9i1QkKT5p9Yr4W1rOFFt6WOuZ6EMW6zm/cm8TWGnirOH3BDtvJ5kEdAgAtq8wncT6Fa9kANz4EHLwMnVH+R/8tRF6pNa5XiJMJB9dbD5FAUhGhHS//o9Omz53fFoaj2/raJ1gpZ5WOUe3Q+drmO5a351ny3jZvzPPuhGbCFTiTAPUW28IP5XYaN9rqUZkBt6k4Updxypmlyp9WFvvrCWnsSUz08UkvSzVNQCOrxGyCa/NV13VdczJOgxTDKO/uu0y/2SbExcvfYuN1s4mZfdy5gYp7NM3pwQzhY4JCYy0DGf1+6+sCt4AAMBK24lOqUZm2Psq+/dGbzVkRCofmNkkKgDbBzGq6LRnG4gRlCIz7hlyC84o3nN9Y9pJvEnB7PRiTJqlKyb/uPco3WyS07WmfgnjsPZYvDnybWg2FFNtOQ0TeWrxva9LPmKBHyuEwHAWeilv9MxxWbERcuNygnwED9uVqszLIziEU7JHHj/2W4E5CcsO7xZ2hNQt97VT/WxrMqOdEUVQI52bAHireU8nDC3jkBpzAzNqmJCYR7bqQMng2/AbLbh+CTTbGGc1M/UTIBv0X8zPU/uI2pDV0WMpy781g59VXZwl8u+iKWVgjzanZEufMBlruuQTnvnHqWuygB+sHQX+y8yjzPqCdrsvekh3Yj3+e3M2/upbSnVCtSaj9NzcKpeWPNkwyGxjXdAHRj9OTBYLwxg5xhkhxB+JvAZeNwqMv1urisEbvzY8pDqelSGrddq5HsJido81N8X8vWKHw8PrR67cHYqjTpDYKl2Jsoapx7WirW7nEGJd0VC5CaOMmGYLPK5UpzC6gIvV2gnIW3lII3j5e5N/janhJm5IFZ2qQX5l78QD7LrY8uHhnf56IfsGC9hq73LaRXOHiVVafRKFoCdrMNGgzC/OE9zm+opyNFEMIO/QMljM7TmS1Ks2ViyFAABOrusTfuRzpmbR52dXYeIaAG9VLJ6e5OT9ENxYIqm4LfIIrD7Pu+N+M0Royx51djQHKhGslMkM5pBH0RBbLx95FPjwYvmvefp4MeEye7XUlullmuhAw7HamwXSQW12LaM4wf1KGYfo+260iITGBzUxW9oiTbtYYR5ImfxyLgJ/FGNV/WpfnGCHuCE4HYa5O1Aed/ERb+U7BjBTV25DexXkr127br0NCS6kBr1U1fRMe44QGql0J5NFYHHcMrH+6lj9UIgGi/uPsY2UUiO+3PbiLL0DZhFxXGJzcnVgePosqlJ5RV4Bf9BVnbrkuRWRyvWjThU+ZtqTjbYAWN7ceRowB2nQIh03lzjCGd9BImFwPtxy5ywHGvhACqXcDoDp3AICUiNVGyLcRd8G1obCPOZTYuc8oBJ54wCQR9CDqiWSceMK97zOIjPkEpqyIKf1d1BvH//CrbkQ9Hw52akoBZ7kAvhaMGQAAAEIVCg4plDkKO3D8JumMG38kCcH68fLb06CxVQEU2qxN1kQ476aydJQvIWO1I+ELL208zqyIZiQf5FP/dKJgZ6WlLbxkh1s5N6iDEwjB8jaPaptrgXWLQnWQx7zTKg6RqhLl6sxg2EDSlzRd4eOJ8sJZhhIJcD9qY96BObU3iQ49aTO/CQjUsNDr9pJV1uuWnCKJHCz0Kn8vAiiLJjkp2WlyH8q8MYMb1n0grfJC/9cn7+88lyvhZbx+Y+7qZUwo0e2uNxjAoEmyafQm08YfNS3Gt/EzGc0NCcwgur9vYSUCw21NQheR50zbpQJKH5+mb/zGoSw8dBDiIQWIkNVk089IzlIQ57N7IBtlkiuzfrJ6N5lLsBRd18hpXU1ufu1r7cvQlqjqQq2uiaBH3mVfB2UXpkZJu/LzJJYmF4yNphfvm+G5miiau12d5fmEUhagU7SgFYVj56jcvoXw2kWO5sjeX8LYcNQZwp+69Otx+Jra6y4WuoLTjryuqV8hQAAAAAAAAAB1FydKITkkU7I6o8PfJUwuxg7/BOJNW5V2yFHG1wWMtjkmEw9rSPXdlCsN4AGjWIx76Rh26jU8FyhQHFxVvvFESbjqvBHZvU5oTGVp+uIP9/HBdVchX1E+RVyWRAeSxLI8YdCQyEQEt0tRL+XqQoE1gSHtDEg759c/UJDn/ZbQiOiSaPaztIuOn+LHHrv6eY0PdfCziV7NYmlJLB3HbnqMTP8K50JGARKDBrhz9JcLB5HRKgsi/XpneB9xxHIa1YxRWqBUXMvu6xgjLIueTjuaEsbHbN94aHheFAckLIA/Ffg0h/F++W7MfjVv3pjDQAn6A7B/gDlUEgLE9RL4bPJrqVKpskwviOavjFpDJzQdxnvbr14651ZQv+541DlLhyQnt+lQT3BQ2BTnKBZMYONgptgvXqQ69irEMDsRLFRwIU//8KocKjdHSJy3wV0v0D8zke5lH82aH6V+b3ulXcZEWwU76D1pQu6tMkJd5azR7jNRfgY8SxkSWLgSuKVvVMoFt6xKsE5BxJq1+YP1AiPrmA4ZuxVogvc6TRlvDJMH07uIWlNmmKIbg8QDuLnhBFRpdLSmDo+ODVhx+DeJlvcI/n522Elg81QuQXrVBBilb0KRGlIJMYqTS6SdMViMFgta5y+UIIFWE1wdie07Mv6/6AtIvCKeGSa4nC8bm7ZEYnzrf6cFhPQatieSjQ+r0ihP48t3UTyN1Fuk9GdlEbmnooOJvnJ09HlSx0NGkMkIWExYOPia6Ws/yWT1mt9aWcFYwWa2fyQecOUeqqqm91PyZvyjGrfg1Qj+83oH7coc643uFw2rM5zCRGw0iBHzWv/jXe1pL2KAEseRouPpJgJOSFTOlyJMBKX9gc6bcCWIFgjnYHxBzfv3vpX9edlPo4nCF9nB63mXRxvVQ1HVZnVGRU6WCTZSmH3zmG0vNek8Cu5c/mG8e2zufJDwpgVco/3BT7EQRp1IL4xZKXVptkbAujKXD9gCOfx1EY04msWzPi9c/PGmXGScY8IGbxXMd3JSIFBrwJxjArVUV9ZDdwAuML6zS889DsRWmxzGm5hkmXTn8sfhOcWABUmw/JHVrcMr2xQqk2vaLjsvVt0KqDaT97sJcd/7J7SSq3U0hcVGul+fAMKCP+beg3TXrb5sjWCDcQky8nT9+Q3klUWQlYtiCku3mh9QWnP+FDlrRzC1qZq+wXLv9gtIDKPE4DOKjRCQty2K9D1dCxYPvSg0OvZet2LbuI0CRNhm+nyNvxWxDuVR2AH67LzDE0Ir4hLHymhXAnUpj7hyzZwm78c5MjXfj8MK/9k96mJxS+g/Luw6X/83xgU/YdWTXcUyay/dj5pPJ6ZziyxWRnQDOghe3LtqFemcjt0Gf5sK0so7972dyss2LQfpInxltodNpha/7JUAGV9Edw9t+PdEHDk20FLz2SefR1dRNccOoWz/f9h9PgJbEn2N9EDmjCeSB5t2+lwWyupQHr44Fw32ocD0/f44sF15gylIMDlKoujV0V3dZvp1TFHJboB1+a82g1SU338BK9WQPpqZbSazBJVGvKznmrCrIv6wsNaMjiGnzOZwvv1hqAIYn7nx2h5ZOuo9C/R6D00acxfheDAaZxNpJXGfBAMiD5PGkJZiSgNpiO4STEvyG1/gbXzZYcjwZ/Gf2VintuoovJ8HREJ8myhDFdPjd3Y/AgLujavst2WAcPE9fbf8efEtuD0DBsPHviTxhWRLZJxeh845+OJCPm2wHWW3tVLz0KFzf/uCn+1q0IZuWP38oUz5FMPxJnJxr2X2yLOAR3azfDCxzqgaOrknW9aFhVw38rf8x3cpI5PSNtsWyVjkmWjQyVU5cWDJY8ADV4PuaO59b0aJgmYxcHLzP7+oj/OJH3hwyugP4ssaC7qiAUCJzqRgGVqK7n8doIuw02n9hBpZ0swxjyok74UmJmQgD3q/ZUnzSx5Xd2xrpTAFsqBjZpyV5s1UPhGS+Ogv7fwNDJhW97hum/TIVhbsiGFKxWb6B0p72LDJlXAFup1gPuytOpAAACpc9TMz+qIUw/GzUwi1TW3qDHR3wW/6RLCQUHI3PYjZbjKaTtU7lN5KMy2P+gHR8UCoHXeIYLkoqzpBOEFVlXmuiv7ri15+DZQTjU5EG9diJOzNw55rbIZUAQrYHPLCpkhz3V2FANoxInwQQhoJ2YF+DRFihidaUHlhFKyXbwPDVovMF5WfpLMuOReS4cbaRb/3xX4nsiJTot+csPHJzqQ9tLdqa20TMw2w4Y4MSZDpV5w42lcs1wX5HUqs54nLxV444hj6L0sxmsjsxunGAY3MQva7O7/0FvSfLGOGzs6vJYhoFmzkAF2E1AdNlAfaaUn+BI1yBfTge8SdYWiOpWi3TBtyorYH1P3G9V3Qj64T+9EqV3JUVmJgx/2Kbp+A9WiTXHm3aoaANFwgQXdu2EaX6d0prRVxGSz/n4eeBwraQ1sN/TOf5a+6v5Xvjp870+VHutNaXyhYoQWEW5hqdNTx0oU2zknH9On0JAzSHKYU//Nh78bEEGwd1OQqfFJc7CX7/KZ+jVfJ8tSbf1aZy1sn31cTPuI6lZQo/qjLpfe6fHlKi/RsszvLVQ1iA6w7Ybw28xF/NioxboekOJG2PvpDlxJuHPt72oFOTmt0LLx2zb3Gei32prYwTgxfCiQbvy44MWSPJaJXjHRmGsJZAFkubhTJNNmzCcSqKAiGSpF7scOeSy3jJ/3Rwl6yZ//Qu1A7j+Eg5njtqxb8zZZ/ePwIQA5ABWuwD+H8zMZR9wW7qLw1I7vcbxJ2f82DZ3hdvv0xqJYbgxdZZj3QGBW/Ma1kG3r+45lvGZiNrW9B87KBCG9VugjTa57R3ByjSqVIdu/6V42sUBprhwZeqvhVhFGH3h1jFx0p3pCBCY2LgpwX/RQE7ZAOK+kSFmqV0/DdHA5Rq3Vj2pksstPWhcoYFlRjwxL8fXZ8JdEEjx2eaupDFFy6DFmAVq8kArd5brlMJWc+d0xwXdGXglDJ6MjyOK8UvpSXHE0fs2frOVf9U99Sl3LvgkBGk6v6zdqv1sXEz/5OXEKOsLlGuGRca37w2KuDSbt1pXkDjpzkWmogLdOdeyCPJLyU6dzC3/mFGKJD+q3bCkR4bfgY/yFPKY3rUZZNjIza83q9BnP4tLm6a5giBazOnf0Qb6PTwhqodUR+Gp9m5oqhdaiAVF6Ga9oRPnxnrsM0t0TdPkclLl6u4pX/g9m6d5BoFtW3sBPvVZBZQiwJOCKcsAL4KAuUdI0wkaD1tOcqp+inS6jnJfySKoSK31cokpx+XCbtX7+PNyoPGeZFQrvefC03Lx4sAWSY+KvK0e5T0gF3WOdD4xuF4YBUNz5MJUVh4+0JbkbEPLGkc2ezxJ6mz+cSITnnFRnZbv4MKZ9pm5du9A+qViCR+rrQs9hVYPbtQMbpSClBOHRucqMw8uVVifog6CimWFgwzhCNMxRGpR+J3SCvrrHcSfVV4XPi0SPptp85rSBeJhh2xiC3eMHOrQlsns55UdpgwKztuoFjn5bn1LVzsjy26Qk9RTWa6MkJ/mtFklViTuvL6YAgd2hgIgf2ubmdQWXs+1LNq2iyV49NOSAIpxWWCeHNF/d0gAb0kusqopT0p6mm1nVYVwNrWYiyQmVNMXMO8Uusz7nqTh383kQQx+/KqKTsp9OTHNCkNbKazYgWQ+XRTv1b/BgQi0zLhoEKJ+M+s5jTxO040htksKU3QmUSXss1xi21O+Xv9R+LJY4SBOh2sep2WScl1llbzz1ynJX7tLgjJ+KW2r2bSqtmDNRgYorvW8nCaPju9hx+phppcoqSU3uofJHhwvyI3GHHkFLq48PNtfiqQDjXyLkiXJey6y046QZENTMX3drrRIq8vR8erp6rm6n0akbj7Xh6e8fufBQnJJxOxaGU1XMMtx+IQSIcEijVQEjJkL10Jsjz4Ly9SXCKe2bE9qllEhYT2TRXhE2fBTkQW9g3Qa1SR82K86JRAATUD5VBj+m0zBv4CXfN77ItPfC97TVdutfxSUSDsK1MeOf941xMUPPc7TXePeFUzXJHmnzdPPs9hrd/NU6uXVQ/q1Am+UpOApbc2PtafNxXIRQzNnuaTGdDLhY7RTbcG4nKWcXxDOhxWuTrPTUUyyNL6LFaIjg/ojJmbV9fGRjNRto6dCPlTw66g50SUHHjI/sisAlQVz21aUEv65+sICY3pYl/JCgRxVHqPy5JP78CfctZhqqpyskqSKCFIOvnFCbvwSSNCWFDZPuAHyIAx4TenC0JjebLnGK76l90Sw4MCqvOjtkE2rATBXW4V5CPpStTPVfMT4IHwaltoarmK/u/VZTxlyGqKytKIpYfstctGKIbLZXlU0XYNaEAxF5e+ZbFh+XR2vfY0sD4NKAfjrnhYeg1p2bPicZVQKmQTPnc30XPzoEz0FvkW8CZAJE6Wf1fd+EQvuLLnlfUTb4LP+kE169foVXeS87NmChq+V9lrUM9Nm+1xuiCUq8D51zNz0MsHZy1uNI/LL8l018htUHsQxAdY2DgczHLaHd/C/jt8nLH130ZO8D5VaHVcZ+1EzhICrkbjenD9rAxzVvuZH4snOQd2hr0akSPqonaGq0xJAL5XZ6GzPD5WiTzqyjxzeooYmfzBirmDMqIHW2WVkoBd/8/9cshaNVQdmYDsF624cVbhRjUY5PmmfRVOZqJGRy0oNtgl5Tl1H6wyD+9OESwhhN8BgGTEdt5vI3/dSxGwN4JgRzPu+4FML4rA/8rfM9Ocfsb2AHVch4BKLmIaMXU0TYy98p/K7WUevmcf97qrgJxEwTQIayahmA9zL12vPnmVOJmjrG/Um/aO9RXQReQAZce3TTJyl6871IOofzBvuR0LtnZOTYEs4w416ls8DK+ImgiBtOpp03x6/FydF9hFaCl54VxJF8jaNknJvrkqiDJ0sTPnGM6ptUu0D+up+Mctu9euNVLcoik6zCLDPx8r4ZIwqhya2kHo4Poqf8hkuoKoO/bhFpaVWM4/VtNQlpUb4yaIu6Z3hxSvhAVCNhQnUK9MoZatQPY1wULMpxZqf9ernF6hVBHM37A44B0yIjw5k/Ceu5Gd4fvmyjtkPtAcqS9+4KnBCw8N4vkk/dm+f4YIOsjBMK8PUnvhC/xEVe22FgiykYi/LCqBtyYWc2cTxz7ogNNLvu5EzP4KuhDXiZsYdob7yndvlxdIszLIfthTukddXOFnxmS96W1ap5Tm1VJPL0yrsFDQru9RZyWXWS1bPrY/+8iuulTGk7tnzuSpsQazjOgPaWYQ/m28e0EVIi3FYeAaFHjbCJZCvleRf3PjKp9iGlijU6WSZANd2X2WiJM7Kn8B1HNR7+UnU/T06lOoYzCrQigl5qwYh6e4/43HsHISFSepA9f+ZkDC5OTt1gO7T4HNrMQQplfcHf50KqqbAYVnO+1/tBXEcMQ34tVDg5EjBx/trhVrcSpoAZTnqhQNhHUR0mgZ/tY42x9H4ZJ+7/Ryt4rjv1xUBxl4Zu3cUxf9MuaSZuwvnvVLT7hYi56D+kZqyqy1B9GEnlqpS4usipP3D1420BK6XTCKs7Gn9FtdxmLW6j8F+eOjthT3SvErhmzZt7OpepHmo63vkxXG4JuDczkxfEv7YWKKEzc9NVGNWbgExA0rfUp7G1eCJeSWHaypXnDOFtQKviQktXDC5Jrumm1+acbAFCHC8nZOqphqwElUPV/Rgd6nYADf6BzsqpSTpz+FwI0X5Atf4ltekYfmHAqdXWAj0IWX0flIt+8swJz4GTRYmA8Ivpnjtnpk9s+l6gMOHzb6OxEAZDt8rV2V6H6M82cpKYRLvAbOBkXfHk83K3aGtUWEZ3KewBsbr4kjCTgMhXsbDA/g32w8Q8APPY7ZzLXrgVt5/vSJcbvTqkLxBaNsfn2yg/WaQBrhLXy9yHRZkWEgDPvf6+vJ5QjDIQtYUCmufd49kDKpBAI3eeGfzmkQO0kus8jRubFrJI3wM6DAkF4fO34uCL3KQAx1cO9wCcUtfLHv7e7RkkcWSv8s08fdGuIm2oqe0wn6yBoM+3v/xAo/HWAh20c4m43KFcf59UcWqj4Tn9vLI8grx5RbemioCtoM11hSckEdpXyKij6FVQ88RTDbHOmEcx5YVWdrdSn81hiB6Pu2SMkwooI5QfOu90qD53VB03LUT5iw3yD1ilJwkod1cqVcRJJiywGzctmlaohr+MCSxiMUoZteU7AO/w5tB5wCD5QMCbdfedO5Xq49+P8Kk20+k2Wzy197xgM69UbKu5+Hz7JRL6hHsVKsw9KVsZsCL0MbUd85oGo331MDjIQInB4HScSrck5yZF/CuUY/i+TjnBQdPAUPKPeIx235uMEDqOjzwh2Zu4BOEwNVJ2IG3yniKSPwF0m8/WN+0KCHKacPvyNu8/Z5RgjFTpDuq87/e4R0kdpoS3nNoh8K98Fh3Ci4zw1Vt6uIvxwuo8T7+0ZX6oQeZOJhwfa9wKeJF9I3ck8kNVHZEqx2IOtI5//////////YQUbmM3o4mGagHds5/ikxxf+SjThNnpBZEeiKePPlFbamCabKDh3bzocsQZTij9rpaub3KWpaxthoTg4rqQ7t+/1B2MyIkbsQW57PNbSYZK9vxtYVDSCOdAbTuKNKLSsWqNZJXJzIIRKazBlHV/kFfmxsClnBsp3ogI2Mi5AFFR9dqHhHQCrHsqMMAr3Hcvb/gtKcKa14qxuaqE2HpPWZkwghpbo+NwNVW4qJFwDDFyz0jKSqm2gFQ5BfgcPfFeNfQZSIzN7+BWvNrUiFsMaGxu/f8okQjj5cgXadDuphuB/F7JHgv4ftcpG+/cbN0oseCcBAaLIRh06koUjhsTTCfm8cH8I4+Inc3yhQt/tJMZ8qOdshAjc2i4NDYsuxf2N/NQ5k6qnIADN18/wEJc5Qmp6CgawIQOdubsr/QVQ8xgYX0dFIeyMCvQw6gqeFkCsmOTuTqgiUWPfLnm7F4tRR7cR/EIafLzTbwol+n1fNr9S5HHsYrzn8Rnht7yme03dqMRRBGMp1XzEZx1PjruhgFBRh78xzI+NVdq7ZVIboWbbnx/2qkycyQbhL69PwsVhPUoNZH9ki0coTmk3WryAXQp5zflFGBYXpmfahfj0pSWNvQFpFaij4aOl2xQAP8FZD4UC9iJTkVkxko9MaGQVHlZXeWN5mszCcPY4oPr8BZWZIEsI9okjsBt5rBH1d7M/YRyOAEt5J+3z74odQa/Ck+dHgIEDH/Od9JgNV51HaPFsjTlzhi8z12bsdz7tLBBKbLSqL7J1hWr4nS5cUb6+qSayg6eDnlV2B+Uba3rVSbvoZt3I/NVrZSX5N6v++wEJRaaydTzbca/WvavjiQmOdLLRDh1Mg0rzoZoCU9MBzuZtikwWpgL2IOgasOOa6dkdCTrOOAGQXe4mkJCLed7QTJAavQ02PbgL65n3gRLKI31fKCwNBuyNupwQR+TeHG3BBmzG5GrPS1PpIumFz6E3psqwUNfsgzAzn8lEzQuKwk/tXctSCD2zz/q6D/C97fCHccn1gYvw04I+HPmSd2yPNi9ctSHQAP2KLaKJvfni0WdROG/8ovSQxSTQr02qVL6e2nB3I4/I7VemHsyQpa7DMgNdOcEnmKZVrXpgtCmeYO/B/UN4EhMNUui8IxV4siJFe+3wAAAEyjZBMpJLU2HQqXAGDZUAwApr7nDQb+8zcWkLuYomGaaZFAJm88oPa2SRg3tKOF0M3TAlEYglb4xZ5a2k7Ya4IuC+S498Ly/TYOhYeQR5M41minVGxmTlL6K7JvsmJLayx/u31YHsgUxAQpW3ictcUhK3FxsDUL22kflgNX+LBx9ykzwLp/7Nyq+8tvsmgasIqcgW2dJsQXXIFETpyM85LdALl07dQBpn5dlCEL8Zgp8O/fvN1soxvuDkynB9Ka84jUwQ9APHddF9cjzPFlkYzINkDzfZr6LaTwDDIkvMGgtVui4PCLCmXLrZLPsU9+gD+IZIYXTY8qTgxK5CYjSbNU9Igs2yaxoV/gzIuKOXxnguD9eAtfw/mP4WdO2MY1LKb1B90Cpn/icXIYtrw97knSYebKG9xv2pNJrnH8DOi4SqAynNTdotELlMheX0+HgRFL7Z+W1cKB7J8p24/s+/jHrMrNva3sCPte5tj+7UYjdaJN6t9zfmUNci5gN5BpyKKJfc84ii1wv8WwgtmTqg+NL//OX/MTFveLy8u7Nv62KTJ4r8Ydqp6zdFQow/jBcht3+oycPiByEoyC3WEplQ7ggNgU7dVLvZOwGROYdN8wLWx6FFH8C4VNIqkRa/wInlYvQgSGY1/L7+BS76X6YX+olpSL8RIt4eGNs+Tmikr2bnv//w+ug7TCzIQzpqQtjD/9cMBJB4E9LAZXUsKItxlfqR1pBY1bKGQsDSkaUVIr+jMIw1QMf4HxwzzO8qPCp2XafWCWkHC4xNDtidWCMLIBNnfLsqwipeq1Vhef5YPAW1ofqeQkZNqaalFFScuAh+japXZJk2dabda2DTDI2Py7SLH43RigawhlVS242dCj1k395/tIbq55+fH+FFH286wKX9zzMDkS3P88XS29QsJP3vnEHSz1qSKIvsjp3cQjaLsI2FJU98gfYC02BrRHuYFUthZXRs7tqq411nUphoeBM8nLXS4tXy39GdlG3wfpl5FvDkwfB1qsB7oMld8buYUAZRJBfdHYSYXSlWUST8+8Kxdw+FZqf4LaKmmvs+dNUSHoGw7AxK6++7zbjibyLh87xzBaUn0mTQOq+dOm+mtwPVD8Za4c0vm1PTjwLi0Z+mbqUe4FwWFm8sPvAVuc95epPunKLUfkoY3GuoiLfUPcj+Q1QkEnIsNs99Xz1lyLrgsQcGHUkDXS+JS4nlkjnUHxw7CZs+v5MmERb6GwSO0Ksf+vltBaeO5Cu9HS+COjNA37+gorSnd+rf9n9gO+gYclDUnKjDvF+AfYjQSaKnm564kinAUGbAjt7aW2zEC8HJ0zD8VGPZhhAnx0PsPA2DcUJuPw6xy3JTUMVjkilnlboULcK95F/Tm78qVrrwvpgrksJY8Nn/Y9d/5d7EbZ2LifB7X0J5vL9Yr6UIGkW6yqJ1xDDTfKiA9maOvKl1Z/yZpNLjsjy4otYu16xszLA8QTD4wS9WY6D5Gh2I4KtdpQk6//Vkh24e0br2q4UMsPYNHJ6TZ/39XdqgoPBn7fM4j0iGSqcBkhLZ1DLCL0QfiTMYWgmaoxuDocyEFxvQJiseN0mX0Vdi+eyLj7vgNscAt732jWfnaOI5u4Qj8Y3DPYuwQ5K7SuyXfXHGD6aMR4fqoMfqEi3+by8MBNhrcc1UQdSH3wgAaxYsuKjKLcRm5eTMUj3awLiQPBeW8iv/Gn1uFXbGEWhXE1XW5ssafvZhI8eDp4bXBtZXRhIHhtbG5zOng9J2Fkb2JlOm5zOm1ldGEvJz4KICAgICAgICA8cmRmOlJERiB4bWxuczpyZGY9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMnPgoKICAgICAgICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJwogICAgICAgIHhtbG5zOmRjPSdodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyc+CiAgICAgICAgPGRjOnRpdGxlPgogICAgICAgIDxyZGY6QWx0PgogICAgICAgIDxyZGY6bGkgeG1sOmxhbmc9J3gtZGVmYXVsdCc+RMOpY2xpbmFpc29ucyBub3V2ZWF1IGxvZ28gLSAxIChCRylQw5RMRSBTVVAgQ0FMTE8gPC9yZGY6bGk+CiAgICAgICAgPC9yZGY6QWx0PgogICAgICAgIDwvZGM6dGl0bGU+CiAgICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CgogICAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgICAgICAgeG1sbnM6QXR0cmliPSdodHRwOi8vbnMuYXR0cmlidXRpb24uY29tL2Fkcy8xLjAvJz4KICAgICAgICA8QXR0cmliOkFkcz4KICAgICAgICA8cmRmOlNlcT4KICAgICAgICA8cmRmOmxpIHJkZjpwYXJzZVR5cGU9J1Jlc291cmNlJz4KICAgICAgICA8QXR0cmliOkNyZWF0ZWQ+MjAyNC0wMS0yOTwvQXR0cmliOkNyZWF0ZWQ+CiAgICAgICAgPEF0dHJpYjpFeHRJZD43MTgxNjc2Yi0yMGE4LTQ1NDMtYTdhOS1hMTBkMjFkZDJhMWE8L0F0dHJpYjpFeHRJZD4KICAgICAgICA8QXR0cmliOkZiSWQ+NTI1MjY1OTE0MTc5NTgwPC9BdHRyaWI6RmJJZD4KICAgICAgICA8QXR0cmliOlRvdWNoVHlwZT4yPC9BdHRyaWI6VG91Y2hUeXBlPgogICAgICAgIDwvcmRmOmxpPgogICAgICAgIDwvcmRmOlNlcT4KICAgICAgICA8L0F0dHJpYjpBZHM+CiAgICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CgogICAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgICAgICAgeG1sbnM6cGRmPSdodHRwOi8vbnMuYWRvYmUuY29tL3BkZi8xLjMvJz4KICAgICAgICA8cGRmOkF1dGhvcj5NeXJpYW0gU09VTEVaPC9wZGY6QXV0aG9yPgogICAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgoKICAgICAgICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJwogICAgICAgIHhtbG5zOnhtcD0naHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyc+CiAgICAgICAgPHhtcDpDcmVhdG9yVG9vbD5DYW52YTwveG1wOkNyZWF0b3JUb29sPgogICAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICAgICAgIAogICAgICAgIDwvcmRmOlJERj4KICAgICAgICA8L3g6eG1wbWV0YT4=" alt="Pôle Sup' Marcel Callo">
+      <div>
+        <div class="header-school">Pôle Sup' Marcel Callo · BTS CCST</div>
+      </div>
+    </div>
+    <h1>Guide BTS Blanc<br>Épreuve E5</h1>
+    <div class="header-sub">Conception et négociation de solutions technico-commerciales — CCF BTS Blanc 1ère année · Session 2026</div>
+    <div class="header-pills">
+      <span class="pill">⏱ 20 minutes au lieu de 30</span>
+      <span class="pill accent">2 situations d'évaluation</span>
+      <span class="pill">Note sur 20 pts (10 + 10)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── NAV TABS ─── -->
+<div style="background: var(--blue-dark);">
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('comprendre')">🎯 Comprendre l'épreuve</button>
+  <button class="tab-btn" onclick="switchTab('situation1')">📊 Situation 1 — Tu es prêt</button>
+  <button class="tab-btn" onclick="switchTab('situation2')">🏋️ Situation 2 — En loge</button>
+  <button class="tab-btn" onclick="switchTab('criteres')">📋 Grille & critères</button>
+  <button class="tab-btn" onclick="switchTab('checklist')">✅ Checklist finale</button>
+  <button class="tab-btn" onclick="switchTab('lexique')">📖 Lexique & Méthodes</button>
+</div>
+</div>
+
+<!-- ─── CONTENT ─── -->
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════
+     ONGLET 1 : COMPRENDRE L'ÉPREUVE
+═══════════════════════════════════════════════ -->
+<div class="tab-pane active" id="tab-comprendre">
+
+  <div class="section-label">BTS Blanc 2026 · 1ère année</div>
+  <div class="section-title">L'épreuve E5 en un coup d'œil</div>
+
+  <div class="alert info">
+    <div class="alert-icon">ℹ️</div>
+    <div class="alert-body">
+      <strong>BTS Blanc = version raccourcie</strong>
+      En épreuve finale, l'E5 dure 30 minutes. Pour ce BTS Blanc de 1ère année, elle est ramenée à <strong>20 minutes</strong>. La logique reste la même : préparer et simuler une négociation technico-commerciale en lien avec ton entreprise de stage.
+    </div>
+  </div>
+
+  <div class="timing-grid">
+    <div class="timing-card">
+      <div class="timing-number">20</div>
+      <div class="timing-label">minutes totales</div>
+      <div class="timing-desc">Durée de l'épreuve au BTS Blanc</div>
+    </div>
+    <div class="timing-card olive">
+      <div class="timing-number">10</div>
+      <div class="timing-label">+ 10 minutes</div>
+      <div class="timing-desc">Présentation + Questions du jury</div>
+    </div>
+    <div class="timing-card">
+      <div class="timing-number">10</div>
+      <div class="timing-label">points × 2</div>
+      <div class="timing-desc">Situation 1 (10 pts) + Situation 2 (10 pts)</div>
+    </div>
+    <div class="timing-card red">
+      <div class="timing-number">2</div>
+      <div class="timing-label">situations CCF</div>
+      <div class="timing-desc">Évaluées séparément sur des compétences différentes</div>
+    </div>
+  </div>
+
+  <div class="card card-accent-left">
+    <h3>🔍 Qu'est-ce que l'épreuve E5 évalue exactement ?</h3>
+    <p>L'E5 du BTS CCST (Conseil et Commercialisation de Solutions Techniques) évalue ta capacité à <strong>concevoir et conduire une négociation technico-commerciale</strong> dans le contexte réel de ton entreprise de stage. Elle repose sur deux situations complémentaires :</p>
+    <ul>
+      <li><strong>Situation 1</strong> → Tu <em>prépares</em> un entretien de négociation (dossier + présentation + réflexion)</li>
+      <li><strong>Situation 2</strong> → Tu <em>simules</em> cet entretien face au jury (jeu de rôle)</li>
+    </ul>
+  </div>
+
+  <div class="card card-accent-olive">
+    <h3>⚠️ La grande question : dans quel cas es-tu ?</h3>
+    <p style="margin-bottom: 14px;">Tout dépend de si tu as <strong>réalisé ou non ton dossier de négociation</strong> dans ton entreprise :</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+      <div style="background: var(--blue-light); border-radius: 10px; padding: 16px;">
+        <div style="font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">✅ Cas 1 — Tu as ton dossier</div>
+        <div style="font-size: 13px;">Tu présentes ton entretien réel + ta réflexion sur ta posture commerciale. Support : Canva ou PowerPoint.<br><strong>→ Onglet "Situation 1"</strong></div>
+      </div>
+      <div style="background: var(--olive-light); border-radius: 10px; padding: 16px;">
+        <div style="font-weight: 700; color: var(--olive-dark); margin-bottom: 6px;">⏳ Cas 2 — Tu n'es pas prêt</div>
+        <div style="font-size: 13px;">Tu pars en loge 20 min max pour préparer un entretien TC fictif lié à ton entreprise, puis tu simules (10 min) + Q&R (10 min).<br><strong>→ Onglet "Situation 2"</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-accent-left">
+    <h3>📑 Les 5 blocs de compétences du BTS CCST couverts par E5</h3>
+    <p style="margin-bottom: 10px;">Ton dossier et ta simulation doivent montrer que tu maîtrises ces activités professionnelles :</p>
+    <div class="step-flow">
+      <div class="step-item">
+        <div class="step-num">A1.1</div>
+        <div class="step-content">
+          <div class="step-title">Analyse du contexte technico-commercial</div>
+          <div class="step-desc">Marché, environnement (PESTEL), besoins client, positionnement de l'offre</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">A1.2</div>
+        <div class="step-content">
+          <div class="step-title">Élaboration de solutions technico-commerciales</div>
+          <div class="step-desc">Maîtrise de l'offre technique, <abbr title="Outils d'Aide à la Vente : tout support utilisé pendant ou avant un entretien pour convaincre le client — fiche technique, arbre décisionnel, argumentaire CAP, comparatif, vidéo, calculateur TCO, bon de commande…">OAV (Outils d'Aide à la Vente)</abbr>, objectifs de l'entretien, stratégie</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">A1.3</div>
+        <div class="step-content">
+          <div class="step-title">Conseil et prescription</div>
+          <div class="step-desc">Argumentation CAP/SONCASE, proposition technique & commerciale adaptée au client</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">A1.4</div>
+        <div class="step-content">
+          <div class="step-title">Négociation, vente et suivi</div>
+          <div class="step-desc">Conduite de l'entretien, gestion des objections, formalisation (BDC/devis), suivi client</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">A1.5</div>
+        <div class="step-content">
+          <div class="step-title">Analyse financière et risque client</div>
+          <div class="step-desc">Risque client (solvabilité), risque affaires (concurrence, prospect vs client fidèle)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ONGLET 2 : SITUATION 1 — TU ES PRÊT
+═══════════════════════════════════════════════ -->
+<div class="tab-pane" id="tab-situation1">
+
+  <div class="section-label">Cas 1 · Tu as réalisé ton rapport de négociation</div>
+  <div class="section-title">Situation 1 — Préparer et présenter son entretien</div>
+
+  <div class="alert success">
+    <div class="alert-icon">🎯</div>
+    <div class="alert-body">
+      <strong>Tu as fait le travail en entreprise → montre-le !</strong>
+      Tu as réalisé une négociation client réelle, tu as ta fiche descriptive et ton dossier. Tu vas présenter en 10 min sur Canva ou PowerPoint, puis répondre aux questions du jury pendant 10 min. L'exemple de référence : le dossier Kervarrec Motoculture (tondeuses Honda / Mairie de Ploemeur).
+    </div>
+  </div>
+
+  <div class="timing-grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="timing-card">
+      <div class="timing-number">10</div>
+      <div class="timing-label">min — Ta présentation</div>
+      <div class="timing-desc">Diaporama (Canva / PowerPoint) · Chronométré</div>
+    </div>
+    <div class="timing-card olive">
+      <div class="timing-number">10</div>
+      <div class="timing-label">min — Questions jury</div>
+      <div class="timing-desc">Sur ton entretien, ta posture, tes outils, tes choix</div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top: 10px;">Plan de ta présentation</div>
+  <div style="font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--dark); margin-bottom: 16px;">Les 7 parties du diaporama (inspiré du modèle académique)</div>
+
+  <div class="slide-row">
+    <div class="slide-num">I</div>
+    <div class="slide-body">
+      <div class="slide-header">
+        <div class="slide-title">Présentation de l'entreprise du vendeur (ton entreprise de stage)</div>
+        <div class="slide-time">~1 min</div>
+      </div>
+      <div class="slide-desc">Nom, activité, produits/services, CA, effectif, clients professionnels, concurrents, fournisseurs. Sois concis — le jury connaît ta fiche.</div>
+      <div class="slide-tip"><strong>💡 Tip :</strong> 1 slide = logo + 5 chiffres clés + carte si pertinent. Pas de roman.</div>
+    </div>
+  </div>
+
+  <div class="slide-row">
+    <div class="slide-num">II</div>
+    <div class="slide-body">
+      <div class="slide-header">
+        <div class="slide-title">Le contexte de la négociation</div>
+        <div class="slide-time">~1 min</div>
+      </div>
+      <div class="slide-desc">Qui tu es (rôle dans l'entreprise), comment tu as obtenu ce RDV, type de client (prospect / client fidèle), objet de la négociation, date.</div>
+      <div class="slide-tip"><strong>💡 Tip :</strong> "Je suis stagiaire TC chez [Entreprise], j'ai prospecté les mairies du secteur pour présenter [produit]. J'ai obtenu un RDV avec M. X, responsable [poste], à [ville]."</div>
+    </div>
+  </div>
+
+  <div class="slide-row">
+    <div class="slide-num">III</div>
+    <div class="slide-body">
+      <div class="slide-header">
+        <div class="slide-title">Présentation de l'entreprise client / du prospect</div>
+        <div class="slide-time">~1 min</div>
+      </div>
+      <div class="slide-desc">Qui est ton client : activité, taille, interlocuteur, pouvoir de décision, attentes identifiées (ce qu'il cherche à acheter).</div>
+      <div class="slide-tip"><strong>💡 Tip :</strong> Précise si ton interlocuteur est le <em>décideur final</em> ou non. Le jury adorera cette nuance (centre d'achat).</div>
+    </div>
+  </div>
+
+  <div class="slide-row">
+    <div class="slide-num">IV</div>
+    <div class="slide-body">
+      <div class="slide-header">
+        <div class="slide-title">Risque client / Risque affaires</div>
+        <div class="slide-time">~1 min</div>
+      </div>
+      <div class="slide-desc">
+        <strong>Risque client</strong> = risque de non-paiement (solvabilité, délais). <br>
+        <strong>Risque affaires</strong> = risque de ne pas conclure (concurrence, prospect inconnu, défaillances possibles du vendeur).
+      </div>
+      <div class="slide-tip"><strong>💡 Tip :</strong> Pour une mairie (client public) : risque client quasi nul (budget voté). Risque affaires élevé si c'est un prospect et s'il y a de la concurrence. Montre que tu l'as analysé.</div>
+    </div>
+  </div>
+
+  <div class="slide-row">
+    <div class="slide-num">V</div>
+    <div class="slide-body">
+      <div class="slide-header">
+        <div class="slide-title">Ma stratégie de négociation</div>
+        <div class="slide-time">~1,5 min</div>
+      </div>
+      <div class="slide-desc">Enjeux (développer le portefeuille, le CA…), objectifs de l'entretien (présenter, vendre, ouvrir un compte), stratégie gagnant/gagnant.</div>
+      <div class="slide-tip"><strong>💡 Tip :</strong> Distingue bien <em>enjeux</em> (ce que tu veux gagner à long terme) et <em>objectifs</em> (ce que tu veux obtenir à la fin de <em>cet</em> entretien). Le jury fait souvent la différence.</div>
+    </div>
+  </div>
+
+  <div class="slide-row">
+    <div class="slide-num">VI</div>
+    <div class="slide-body">
+      <div class="slide-header">
+        <div class="slide-title">Préparation de la situation de négociation</div>
+        <div class="slide-time">~3 min</div>
+      </div>
+      <div class="slide-desc">C'est le cœur de ta présentation. Montre ce que tu as préparé : maîtrise technique du produit (FAST, fonctions de service), plan de découverte (QQOQCCP, SONCASE), argumentaire CAP, objections prévues, tarifs, OAV.</div>
+      <div class="slide-tip"><strong>💡 Tip :</strong> Ne lis pas tes slides. Explique avec tes mots. Montre un OAV (fiche technique, arbre décisionnel, comparatif) — ça valorise ta préparation. L'exemple académique montre jusqu'à 10 étapes de préparation !</div>
+    </div>
+  </div>
+
+  <div class="slide-row">
+    <div class="slide-num">VII</div>
+    <div class="slide-body">
+      <div class="slide-header">
+        <div class="slide-title">Conclusion — Ta posture commerciale & bilan</div>
+        <div class="slide-time">~1,5 min</div>
+      </div>
+      <div class="slide-desc">Les étapes de ton entretien réel (prise de contact → découverte → reformulation → argumentation → objections → prix → closing → congé). Ta posture commerciale : ce qui a bien marché, ce que tu ferais différemment.</div>
+      <div class="slide-tip"><strong>💡 Tip :</strong> Le jury va te demander <em>"Qu'est-ce que vous feriez différemment ?"</em>. Prépare une vraie réponse autocritique, c'est ce qui montre ta maturité commerciale.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 16px;">💬 Questions types du jury (Situation 1)</div>
+
+  <div class="qa-block">
+    <div class="qa-q"><div class="qa-q-icon">Q</div> Comment avez-vous identifié les besoins de votre client ?</div>
+    <div class="qa-a">Explique ton plan de découverte : les questions ouvertes, la méthode QQOQCCP, comment tu as utilisé SONCASE pour cerner les motivations d'achat (Sécurité, Orgueil, Nouveauté, Confort, Argent, Sympathie, Écologie).
+      <em>👉 Exemple : "J'ai demandé à M. Durand quelle surface la mairie devait entretenir, la fréquence d'utilisation, s'ils avaient des contraintes de pente ou d'obstacles — ce qui m'a permis de conseiller le modèle HRX 537."</em>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q"><div class="qa-q-icon">Q</div> Qu'est-ce que le risque client ? Était-il important ici ?</div>
+    <div class="qa-a">Le risque client = risque que le client ne paie pas (insolvabilité, impayé). Pour une mairie : le budget est voté par la municipalité, donc le risque client est quasi nul. En revanche le risque affaires est élevé car c'est un prospect avec de la concurrence.</div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q"><div class="qa-q-icon">Q</div> Qu'est-ce que CAP/SONCASE ? Donnez-moi un exemple concret.</div>
+    <div class="qa-a">CAP = Caractéristique → Avantage → Preuve. SONCASE = les 7 motivations d'achat. L'argumentaire CAP répond à chaque motivation SONCASE avec une preuve tangible (brochure, démonstration, garantie…).
+      <em>👉 Exemple concret : Carter en aluminium (C) → résistance aux chocs et sans corrosion (A) → garantie 2 ans + brochure technique (P) → répond à la motivation Sécurité (S).</em>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q"><div class="qa-q-icon">Q</div> Quelle a été votre posture commerciale ? Qu'auriez-vous fait différemment ?</div>
+    <div class="qa-a">Mentionne ce qui a fonctionné (écoute, maîtrise technique, OAV utilisés) ET une vraie autocritique (ex : j'aurais dû reformuler davantage avant d'argumenter, j'ai parlé trop tôt des tarifs…). Cette honnêteté est valorisée.
+      <em>👉 La posture commerciale = attitude, écoute active, empathie, réactivité aux objections, capacité à adapter ton discours au profil SONCASE du client.</em>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q"><div class="qa-q-icon">Q</div> Comment avez-vous traité une objection ?</div>
+    <div class="qa-a">Cite une objection réelle ou prévisible et ta méthode de traitement. Méthode classique : Accueillir sans se défendre → Questionner pour comprendre → Reformuler → Répondre avec preuve → Vérifier que l'objection est levée.
+      <em>👉 Exemple : "C'est trop cher" → "Je comprends. Quel est votre budget ? Regardons ensemble ce modèle qui correspond à vos besoins pour [prix justifié]. Qu'est-ce qui vous semble encore problématique ?"</em>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ONGLET 3 : SITUATION 2 — EN LOGE
+═══════════════════════════════════════════════ -->
+<div class="tab-pane" id="tab-situation2">
+
+  <div class="section-label">Cas 2 · Tu n'as pas ton dossier — situation simplifiée</div>
+  <div class="section-title">Situation 2 — Simulation de négociation en loge</div>
+
+  <div class="alert warn">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-body">
+      <strong>Tu n'es pas prêt ? Voici comment faire face.</strong>
+      Tu pars en loge (préparation individuelle) pendant 20 minutes maximum. Le jury te donnera un contexte fictif mais ancré dans ton secteur d'activité (ton entreprise de stage). Ensuite : 10 min de simulation de l'entretien TC + 10 min de questions/réponses.
+    </div>
+  </div>
+
+  <div class="timing-grid">
+    <div class="timing-card olive">
+      <div class="timing-number">20</div>
+      <div class="timing-label">min — En loge</div>
+      <div class="timing-desc">Préparation individuelle max avant la simulation</div>
+    </div>
+    <div class="timing-card">
+      <div class="timing-number">10</div>
+      <div class="timing-label">min — Simulation TC</div>
+      <div class="timing-desc">Entretien joué face au jury (un examinateur joue le client)</div>
+    </div>
+    <div class="timing-card olive">
+      <div class="timing-number">10</div>
+      <div class="timing-label">min — Q&R</div>
+      <div class="timing-desc">Questions du jury sur tes choix, ta stratégie, tes outils</div>
+    </div>
+  </div>
+
+  <div class="loge-box">
+    <h3>⏱ Les 20 minutes de loge — comment les utiliser ?</h3>
+    <div class="step-flow">
+      <div class="step-item">
+        <div class="step-num olive">1</div>
+        <div class="step-content">
+          <div class="step-title">Lire le contexte (2 min)</div>
+          <div class="step-desc">Lis attentivement la fiche de situation : qui est le client, quel est son problème, quelle est la situation déclenchante, quels sont les enjeux chiffrés.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num olive">2</div>
+        <div class="step-content">
+          <div class="step-title">Analyser le contexte technico-commercial (5 min)</div>
+          <div class="step-desc">Qui est le client ? Décideur ou pas ? Prospect ou client existant ? Quelle est son attente principale ? Quel est l'enjeu financier ? Quelle concurrence est en jeu ?</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num olive">3</div>
+        <div class="step-content">
+          <div class="step-title">Préparer ton argumentaire CAP (5 min)</div>
+          <div class="step-desc">Note les 3 arguments clés de ton offre technique avec Caractéristique + Avantage + Preuve. Anticipe la principale objection et prépare ta réponse.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num olive">4</div>
+        <div class="step-content">
+          <div class="step-title">Définir ta stratégie et tes objectifs (3 min)</div>
+          <div class="step-desc">Quel est l'objectif de cet entretien (vendre, devis, closing) ? Quelle est ta stratégie (gagnant/gagnant) ? Quelle concession es-tu prêt à faire et jusqu'où ?</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num olive">5</div>
+        <div class="step-content">
+          <div class="step-title">Planifier les étapes de l'entretien (3 min)</div>
+          <div class="step-desc">Prise de contact → Découverte (plan de découverte rapide) → Reformulation → Argumentation → Objections → Prix → Closing → Congé</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num olive">6</div>
+        <div class="step-content">
+          <div class="step-title">Respirer et se préparer mentalement (2 min)</div>
+          <div class="step-desc">Tu es prêt. Rappelle-toi : tu joues le rôle d'un TC professionnel. Sois naturel, écoute avant de parler, ne te défend pas face aux objections.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 16px;">🎭 La simulation — comment te comporter ?</div>
+
+  <div class="alert info">
+    <div class="alert-icon">🎬</div>
+    <div class="alert-body">
+      <strong>Exemple de référence : dossier Quentin LEPLAT — Motive Moteur et Système</strong>
+      Contexte : M. Renaud (client Dari 83) a trouvé un moteur concurrent à 105€ HT contre 230€ chez Motive (−55%). Il demande des explications. La simulation porte sur le <em>traitement de l'objection prix</em> et le <em>closing</em>.
+    </div>
+  </div>
+
+  <div class="step-flow">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Prise de contact — Ne brûle pas les étapes</div>
+        <div class="step-desc">"Bonjour M. Renaud, merci de me contacter. Je vous écoute — vous m'avez mentionné avoir trouvé une alternative ?" → Lance le client, ne te défend pas tout de suite.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Accueillir l'objection sans se braquer</div>
+        <div class="step-desc">"Je comprends que cet écart de prix soit surprenant. C'est une question tout à fait légitime." → Jamais : "Oui mais notre produit est meilleur !" dès la première seconde.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Questionner pour comprendre le contexte d'usage</div>
+        <div class="step-desc">"Pour comprendre quelle solution est la mieux adaptée, pouvez-vous me décrire l'environnement d'utilisation ? Y a-t-il de l'humidité, des projections d'eau ?" → C'est la découverte du besoin technique réel.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Argumenter sur la valeur technique (CAP)</div>
+        <div class="step-desc">Utilise les données techniques : IP55 vs IP54, fonctionnement 24h/24 (S1), visserie inox, durée de vie 5 ans vs 18 mois, disponibilité stock. → Approche TCO : un moteur à 105€ remplacé tous les 18 mois coûte plus cher.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Traiter le prix avec le coût total de possession</div>
+        <div class="step-desc">"Si je comprends bien, votre station fonctionne 24h/24 en milieu humide. Un moteur standard IP54 durera 18 mois en moyenne. Sur 5 ans : 3,3 moteurs × 105€ = 347€ + frais de panne et d'arrêt d'exploitation. Notre moteur : 230€ pour 5 ans minimum. Lequel est vraiment moins cher ?"</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <div class="step-title">Proposer et conclure (closing)</div>
+        <div class="step-desc">"Je vous propose de partir sur les 5 moteurs comme prévu initialement. Je peux vous confirmer une livraison sous 48h depuis notre stock. Qu'est-ce qui vous manque encore pour valider ?"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 16px;">💬 Questions types du jury (Situation 2)</div>
+
+  <div class="qa-block">
+    <div class="qa-q olive-q"><div class="qa-q-icon">Q</div>Quelle était votre stratégie avant d'entrer dans la simulation ?</div>
+    <div class="qa-a">Explique que tu avais défini un objectif (convertir le prospect en client, vendre les 5 moteurs), identifié le risque affaires (concurrent à 105€), et prévu ton approche : ne pas brader le prix mais démontrer la valeur technique par le TCO.
+      <em>👉 Montre que tu avais un plan, même en loge. Le jury évalue ta préparation mentale.</em>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q olive-q"><div class="qa-q-icon">Q</div>Qu'est-ce que le TCO et comment l'avez-vous utilisé ?</div>
+    <div class="qa-a">TCO = Total Cost of Ownership = coût total de possession. Au lieu de comparer les prix d'achat, on compare le coût sur la durée de vie. Un moteur moins cher mais qui tombe en panne tous les 18 mois revient plus cher sur 5 ans que le moteur Motive.
+      <em>👉 C'est un argument de valeur, pas de prix. Tu ne baisses pas ton tarif, tu changes la façon dont le client compare.</em>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q olive-q"><div class="qa-q-icon">Q</div>Comment avez-vous géré l'objection "c'est trop cher" ?</div>
+    <div class="qa-a">Méthode en 5 étapes : (1) Accueillir sans se défendre, (2) Questionner pour comprendre le contexte d'usage, (3) Reformuler ce qui est réellement en jeu, (4) Démontrer la différence technique avec preuve, (5) Conclure en vérifiant que l'objection est levée.
+      <em>👉 Ne jamais dire "oui mais…" d'emblée. L'objection est une opportunité de dialogue, pas une attaque.</em>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q olive-q"><div class="qa-q-icon">Q</div>Quelle différence faites-vous entre risque client et risque affaires ?</div>
+    <div class="qa-a">
+      <strong>Risque client</strong> = risque que le client ne paye pas (insolvabilité, impayé, découvert trésorerie). On le mesure via le bilan, le RCS, des outils comme Société.com.<br>
+      <strong>Risque affaires</strong> = risque de ne pas conclure la vente (concurrence forte, prospect inconnu, défaillance du TC…). Ici le risque affaires est majeur : le concurrent est 55% moins cher et c'est un nouveau client.
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q olive-q"><div class="qa-q-icon">Q</div>Qu'est-ce qu'une démarche proactive de négociation ?</div>
+    <div class="qa-a">C'est ne pas attendre que le client soulève les problèmes — tu les anticipes. Tu prépares les objections prévisibles, tu proposes des solutions avant qu'elles soient demandées, tu guides l'entretien vers la conclusion plutôt que de subir la conversation.
+      <em>👉 Dans la simulation : tu anticipes l'objection prix avec une approche TCO au lieu d'attendre que le client dise "c'est trop cher".</em>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ONGLET 4 : GRILLE & CRITÈRES
+═══════════════════════════════════════════════ -->
+<div class="tab-pane" id="tab-criteres">
+
+  <div class="section-label">Annexe 10 · Grille officielle CCF</div>
+  <div class="section-title">Ce que le jury évalue vraiment</div>
+
+  <div class="alert info">
+    <div class="alert-icon">📋</div>
+    <div class="alert-body">
+      <strong>Grille sur 20 points : 10 pts Situation 1 + 10 pts Situation 2</strong>
+      Chaque critère est noté TI / I / S / TS (Très insuffisant / Insuffisant / Satisfaisant / Très satisfaisant). Voici ce que cela signifie concrètement.
+    </div>
+  </div>
+
+  <div style="font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--dark); margin-bottom: 14px;">Situation 1 — Préparation de l'entretien (10 pts)</div>
+
+  <table class="criteria-table">
+    <tr>
+      <th style="width: 35%;">Critère officiel</th>
+      <th style="width: 20%;">Ce que le jury regarde</th>
+      <th style="width: 22%;">Pour viser S / TS</th>
+      <th style="width: 23%;">Niveaux</th>
+    </tr>
+    <tr>
+      <td><strong>Le contexte TC et les attentes du prospect sont identifiés</strong></td>
+      <td>Tu as analysé ton client, son secteur, ses besoins, le marché</td>
+      <td>PESTEL, analyse client complète, centre d'achat, attentes explicites</td>
+      <td><span class="badge-ts">TS</span> = PESTEL + profil client détaillé + positionnement de l'offre</td>
+    </tr>
+    <tr>
+      <td><strong>Le risque client / affaires est pris en compte</strong></td>
+      <td>Tu distingues risque client et risque affaires et tu les as évalués</td>
+      <td>Nommer les deux risques, les évaluer concrètement pour ton cas</td>
+      <td><span class="badge-s">S</span> = les deux risques nommés + évaluation basique</td>
+    </tr>
+    <tr>
+      <td><strong>Une démarche collaborative est mise en œuvre</strong></td>
+      <td>Tu as prévu une stratégie gagnant/gagnant, un plan de découverte</td>
+      <td>Plan de découverte rédigé, SONCASE identifié, stratégie expliquée</td>
+      <td><span class="badge-ts">TS</span> = plan de découverte complet + motivations SONCASE anticipées</td>
+    </tr>
+    <tr>
+      <td><strong>Les objectifs de négociation sont définis et adaptés</strong></td>
+      <td>Tes objectifs sont clairs, réalistes et cohérents avec le contexte</td>
+      <td>Objectifs distincts des enjeux, quantifiés, adaptés au type de client</td>
+      <td><span class="badge-s">S</span> = objectif principal clairement formulé</td>
+    </tr>
+    <tr>
+      <td><strong>Des outils de négociation adaptés sont préparés</strong></td>
+      <td>Tu as des OAV concrets : argumentaire CAP, fiche technique, arbre décisionnel, BDC…</td>
+      <td>Au moins 3 OAV présentés et expliqués, argumentaire CAP complet</td>
+      <td><span class="badge-ts">TS</span> = OAV variés, présentés avec usage concret en entretien</td>
+    </tr>
+  </table>
+
+  <div style="font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--dark); margin-bottom: 14px; margin-top: 28px;">Situation 2 — Simulation de négociation (10 pts)</div>
+
+  <table class="criteria-table">
+    <tr>
+      <th style="width: 35%;">Critère officiel</th>
+      <th style="width: 20%;">Ce que le jury regarde</th>
+      <th style="width: 22%;">Pour viser S / TS</th>
+      <th style="width: 23%;">Niveaux</th>
+    </tr>
+    <tr>
+      <td><strong>Une démarche proactive de négociation est mise en œuvre</strong></td>
+      <td>Tu guides l'entretien, tu anticipes, tu ne subis pas</td>
+      <td>Tu passes en revue toutes les étapes, tu relances, tu questionnes</td>
+      <td><span class="badge-ts">TS</span> = entretien bien structuré, tu mènes la danse</td>
+    </tr>
+    <tr>
+      <td><strong>Une solution TC répondant aux besoins du client est proposée</strong></td>
+      <td>Tu proposes la bonne solution, au bon client, avec les bons arguments</td>
+      <td>Adéquation besoins/offre démontrée, argumentation technique solide</td>
+      <td><span class="badge-s">S</span> = solution proposée, arguments techniques présents</td>
+    </tr>
+    <tr>
+      <td><strong>Des outils de communication adaptés sont mobilisés</strong></td>
+      <td>Tu utilises tes OAV pendant la simulation (fiche, comparatif, calcul…)</td>
+      <td>Au moins 1 OAV utilisé de façon naturelle en entretien</td>
+      <td><span class="badge-ts">TS</span> = OAV utilisés à bon escient, enrichissent la démonstration</td>
+    </tr>
+    <tr>
+      <td><strong>La prestation est formalisée conformément à l'accord</strong></td>
+      <td>Tu proposes un BDC ou un devis à la fin de l'entretien</td>
+      <td>Closing réalisé, récapitulatif de la commande, BDC ou devis évoqué</td>
+      <td><span class="badge-s">S</span> = closing réalisé, commande formalisée oralement</td>
+    </tr>
+    <tr>
+      <td><strong>Des actions de suivi sont effectuées</strong></td>
+      <td>Tu prévois un suivi après l'entretien (relance, livraison, SAV, CRM)</td>
+      <td>Tu mentionnes le suivi prévu : confirmation écrite, délai de livraison, relance si pas de réponse</td>
+      <td><span class="badge-ts">TS</span> = suivi structuré, fidélisation à long terme évoquée</td>
+    </tr>
+  </table>
+
+  <div class="divider"></div>
+
+  <div style="font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--dark); margin-bottom: 14px;">Décoder les niveaux TI / I / S / TS</div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div class="card">
+      <h3><span class="badge-ts">TS</span> Très satisfaisant</h3>
+      <p>Tu montres une maîtrise complète et des initiatives pertinentes. Tes analyses sont fines, tes outils bien utilisés, ton discours fluide et convaincant. Tu sais pourquoi tu fais ce que tu fais.</p>
+    </div>
+    <div class="card">
+      <h3><span class="badge-s">S</span> Satisfaisant</h3>
+      <p>Tu couvres l'essentiel du critère. Il peut manquer de la profondeur ou de la nuance, mais les éléments attendus sont présents. C'est le niveau minimum qui "passe bien".</p>
+    </div>
+    <div class="card card-accent-red">
+      <h3><span class="badge-i">I</span> Insuffisant</h3>
+      <p>Des éléments sont présents mais incomplets, mal articulés ou peu pertinents. Tu n'as pas vraiment démontré la compétence, juste effleuré le sujet.</p>
+    </div>
+    <div class="card card-accent-red">
+      <h3><span class="badge-ti">TI</span> Très insuffisant</h3>
+      <p>La compétence n'est pas démontrée : critère absent, hors-sujet, ou erreur grave sur un concept clé. À éviter absolument.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ONGLET 5 : CHECKLIST
+═══════════════════════════════════════════════ -->
+<div class="tab-pane" id="tab-checklist">
+
+  <div class="section-label">J-2 avant le passage</div>
+  <div class="section-title">Ta checklist de préparation</div>
+
+  <div style="font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--dark); margin-bottom: 14px;">✅ Si tu passes en Situation 1 (tu as ton dossier)</div>
+
+  <div class="checklist" style="margin-bottom: 28px;">
+    <div class="check-item"><div class="check-icon ok">✓</div>Mon diaporama suit bien les 7 parties (I à VII)</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>J'ai chronométré : ma présentation dure entre 9 et 10 min</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>J'ai au moins 3 OAV à montrer (arbre décisionnel, CAP, fiche technique…)</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>Je peux nommer et distinguer risque client et risque affaires pour mon cas</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>Je peux expliquer CAP et SONCASE avec un exemple de mon entretien</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>J'ai préparé ma réponse à "que feriez-vous différemment ?"</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>Je connais le produit/service vendu techniquement (caractéristiques clés)</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>Je sais si mon interlocuteur était décideur final ou non</div>
+    <div class="check-item"><div class="check-icon no">✗</div>Lire mes slides mot pour mot (parler de mémoire en regardant le jury)</div>
+    <div class="check-item"><div class="check-icon no">✗</div>Confondre enjeux et objectifs devant le jury</div>
+    <div class="check-item"><div class="check-icon no">✗</div>Inventer des données que je ne peux pas justifier</div>
+    <div class="check-item"><div class="check-icon no">✗</div>Oublier de conclure sur les étapes de l'entretien réel</div>
+  </div>
+
+  <div style="font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--dark); margin-bottom: 14px;">✅ Si tu passes en Situation 2 (simulation en loge)</div>
+
+  <div class="checklist" style="margin-bottom: 28px;">
+    <div class="check-item"><div class="check-icon ok">✓</div>Pendant la loge : j'ai lu le contexte EN ENTIER avant de préparer</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>J'ai noté sur papier mes 3 arguments CAP principaux</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>J'ai anticipé la principale objection et ma réponse</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>Je sais quel est mon objectif de closing (BDC ? Devis ? RDV suivi ?)</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>Je commence l'entretien par une prise de contact et une écoute</div>
+    <div class="check-item"><div class="check-icon ok">✓</div>Je n'attaque pas avec mon argumentaire dès la 1ère seconde</div>
+    <div class="check-item"><div class="check-icon no">✗</div>Me justifier défensivement face à une objection prix</div>
+    <div class="check-item"><div class="check-icon no">✗</div>Oublier le closing (finir l'entretien sans conclure)</div>
+    <div class="check-item"><div class="check-icon no">✗</div>Parler du prix avant d'avoir découvert les besoins techniques</div>
+    <div class="check-item"><div class="check-icon no">✗</div>Oublier le suivi après la vente (livraison, relance, SAV)</div>
+  </div>
+
+  <div class="alert success">
+    <div class="alert-icon">🌟</div>
+    <div class="alert-body">
+      <strong>Le conseil final du Pôle Sup' Callo</strong>
+      Le jury a en face de lui des dizaines d'étudiants. Ce qui fait la différence, c'est ton appropriation du contexte et ta capacité à raisonner en TC. Parle avec conviction, utilise des exemples concrets, montre que tu as compris pourquoi tu fais ce que tu fais. Un raisonnement bien construit vaut toujours mieux qu'un discours récité sans conviction.
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     ONGLET 6 : LEXIQUE & MÉTHODES
+═══════════════════════════════════════════════ -->
+<div class="tab-pane" id="tab-lexique">
+
+  <div class="section-label">Vocabulaire & méthodes du BTS CCST</div>
+  <div class="section-title">Lexique complet — E5 & négociation TC</div>
+
+  <div class="alert info">
+    <div class="alert-icon">📖</div>
+    <div class="alert-body">
+      <strong>Maîtrise le vocabulaire, maîtrise l'épreuve</strong>
+      Le jury attend que tu utilises les termes professionnels avec aisance et que tu puisses les expliquer avec tes propres mots. Ce lexique couvre toutes les méthodes et notions clés de l'épreuve E5.
+    </div>
+  </div>
+
+  <!-- ─── OAV & TCO ─── -->
+  <div class="section-label" style="margin-top: 8px;">Incontournables</div>
+  <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 16px;">OAV et TCO — deux notions à maîtriser absolument</div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+    <div class="card card-accent-left">
+      <h3>🧰 OAV — Outils d'Aide à la Vente</h3>
+      <p style="margin-bottom: 10px;">Tout support qu'un technico-commercial utilise <strong>avant ou pendant un entretien</strong> pour convaincre, rassurer ou guider le client.</p>
+      <p style="margin-bottom: 8px;"><strong>Exemples concrets :</strong></p>
+      <ul>
+        <li>Arbre décisionnel (guide de choix produit)</li>
+        <li>Argumentaire CAP/SONCASE</li>
+        <li>Fiche technique ou descriptive produit</li>
+        <li>Comparatif concurrentiel</li>
+        <li>Calculateur de TCO ou temps de tonte</li>
+        <li>Vidéo de démonstration produit</li>
+        <li>Plaquette commerciale / catalogue</li>
+        <li>Bon de commande ou devis type</li>
+        <li>Plan de découverte rédigé</li>
+        <li>Témoignages clients, certifications, normes</li>
+      </ul>
+      <div style="margin-top: 12px; padding: 10px 12px; background: var(--blue-light); border-radius: 8px; font-size: 13px; color: var(--blue-dark);">
+        💡 <strong>Au jury :</strong> "Mes OAV m'ont permis d'adapter mon discours aux besoins techniques du client et d'apporter des preuves concrètes pendant l'entretien."
+      </div>
+    </div>
+    <div class="card card-accent-olive">
+      <h3>💶 TCO — Total Cost of Ownership</h3>
+      <p style="margin-bottom: 10px;"><strong>Coût total de possession</strong> : au lieu de comparer les prix d'achat, on compare le coût réel sur toute la durée de vie du produit.</p>
+      <p style="margin-bottom: 8px;"><strong>Formule de base :</strong></p>
+      <div style="background: var(--olive-light); border-radius: 8px; padding: 12px; font-size: 13.5px; margin-bottom: 10px;">
+        TCO = Prix d'achat + Coûts d'installation + Coûts de maintenance + Coûts de pannes + Coûts de remplacement
+      </div>
+      <p style="margin-bottom: 8px;"><strong>Exemple concret (cas Motive) :</strong></p>
+      <ul>
+        <li>Concurrent : 105€ × 3,3 remplacements sur 5 ans = <strong>347€</strong> + pannes</li>
+        <li>Motive : 230€ pour <strong>5 ans minimum</strong> garanti</li>
+        <li>→ Motive est moins cher sur la durée de vie réelle</li>
+      </ul>
+      <div style="margin-top: 12px; padding: 10px 12px; background: var(--olive-light); border-radius: 8px; font-size: 13px; color: var(--olive-dark);">
+        💡 <strong>Au jury :</strong> "J'ai utilisé une approche TCO pour montrer que notre produit, bien que plus cher à l'achat, représente un investissement plus rentable sur la durée."
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SONCAS(E) ─── -->
+  <div class="divider"></div>
+  <div class="section-label">Méthode de découverte des motivations</div>
+  <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 16px;">SONCAS(E) — Les 7 motivations d'achat</div>
+
+  <div class="card" style="margin-bottom: 14px;">
+    <p style="margin-bottom: 12px;">SONCAS (ou SONCASE avec l'Écologie ajoutée) est un outil de découverte qui permet d'identifier le <strong>mobile d'achat principal</strong> de ton client, pour adapter ton argumentaire à ce qui le motive vraiment.</p>
+  </div>
+
+  <table class="criteria-table" style="margin-bottom: 24px;">
+    <tr>
+      <th style="width: 6%;">Lettre</th>
+      <th style="width: 18%;">Motivation</th>
+      <th style="width: 30%;">Ce que veut le client</th>
+      <th style="width: 24%;">Signaux verbaux</th>
+      <th style="width: 22%;">Argument à privilégier</th>
+    </tr>
+    <tr>
+      <td style="text-align:center; font-size: 20px; font-weight: 700; color: var(--blue);">S</td>
+      <td><strong>Sécurité</strong></td>
+      <td>Être rassuré, éviter les risques, avoir des garanties</td>
+      <td>"C'est fiable ?", "Et si ça tombe en panne ?", "Vous êtes garantis ?"</td>
+      <td>Garanties, certifications, SAV, normes, témoignages</td>
+    </tr>
+    <tr>
+      <td style="text-align:center; font-size: 20px; font-weight: 700; color: var(--blue);">O</td>
+      <td><strong>Orgueil</strong></td>
+      <td>Être reconnu, avoir le meilleur, se démarquer</td>
+      <td>"On veut la meilleure solution", "Qu'est-ce qui se fait de mieux ?"</td>
+      <td>Image de marque, exclusivité, prestige, personnalisation</td>
+    </tr>
+    <tr>
+      <td style="text-align:center; font-size: 20px; font-weight: 700; color: var(--blue);">N</td>
+      <td><strong>Nouveauté</strong></td>
+      <td>Innover, être à la pointe, découvrir</td>
+      <td>"C'est quoi la dernière innovation ?", "Vous avez du nouveau ?"</td>
+      <td>Nouvelles fonctionnalités, technologie récente, tendances marché</td>
+    </tr>
+    <tr>
+      <td style="text-align:center; font-size: 20px; font-weight: 700; color: var(--blue);">C</td>
+      <td><strong>Confort</strong></td>
+      <td>Simplicité, facilité d'utilisation, gain de temps</td>
+      <td>"C'est simple à utiliser ?", "Qui s'en occupe ?", "Ça prend du temps ?"</td>
+      <td>Ergonomie, démarrage électrique, installation incluse, SAV rapide</td>
+    </tr>
+    <tr>
+      <td style="text-align:center; font-size: 20px; font-weight: 700; color: var(--blue);">A</td>
+      <td><strong>Argent</strong></td>
+      <td>Économiser, rentabiliser, avoir le meilleur rapport qualité/prix</td>
+      <td>"C'est combien ?", "Vous faites des remises ?", "Ça revient à quoi ?"</td>
+      <td>TCO, remise, escompte, durée de vie, économies générées</td>
+    </tr>
+    <tr>
+      <td style="text-align:center; font-size: 20px; font-weight: 700; color: var(--blue);">S</td>
+      <td><strong>Sympathie</strong></td>
+      <td>La relation humaine, la confiance, le feeling avec le vendeur</td>
+      <td>"J'ai envie de travailler avec vous", "Vous êtes disponibles ?"</td>
+      <td>Interlocuteur unique, disponibilité, relation de proximité</td>
+    </tr>
+    <tr>
+      <td style="text-align:center; font-size: 20px; font-weight: 700; color: var(--blue);">E</td>
+      <td><strong>Écologie</strong></td>
+      <td>Impact environnemental, durabilité, responsabilité</td>
+      <td>"C'est recyclable ?", "Quelle est l'empreinte carbone ?", "Indice de réparabilité ?"</td>
+      <td>Label, indice réparabilité, matériaux, recyclage, consommation</td>
+    </tr>
+  </table>
+
+  <!-- ─── CAP ─── -->
+  <div class="divider"></div>
+  <div class="section-label">Méthode d'argumentation</div>
+  <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 16px;">CAP — Construire un argument qui convainc</div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+    <div class="card card-accent-left" style="text-align: center;">
+      <div style="font-family: 'DM Serif Display', serif; font-size: 40px; color: var(--blue); margin-bottom: 6px;">C</div>
+      <div style="font-weight: 700; font-size: 16px; margin-bottom: 8px;">Caractéristique</div>
+      <p style="font-size: 13.5px;">Une donnée objective et vérifiable du produit ou service.<br><em>"Carter en aluminium"</em></p>
+    </div>
+    <div class="card card-accent-olive" style="text-align: center;">
+      <div style="font-family: 'DM Serif Display', serif; font-size: 40px; color: var(--olive-dark); margin-bottom: 6px;">A</div>
+      <div style="font-weight: 700; font-size: 16px; margin-bottom: 8px;">Avantage</div>
+      <p style="font-size: 13.5px;">Ce que cette caractéristique apporte concrètement AU client.<br><em>"Résistant à la corrosion — votre machine dure plus longtemps"</em></p>
+    </div>
+    <div class="card card-accent-red" style="text-align: center;">
+      <div style="font-family: 'DM Serif Display', serif; font-size: 40px; color: #e05b5b; margin-bottom: 6px;">P</div>
+      <div style="font-weight: 700; font-size: 16px; margin-bottom: 8px;">Preuve</div>
+      <p style="font-size: 13.5px;">Un élément tangible qui prouve l'avantage.<br><em>"Garantie 2 ans pièces et main d'œuvre — brochure technique page 3"</em></p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 24px;">
+    <h3>💡 CAP lié à SONCASE — l'association gagnante</h3>
+    <p style="margin-bottom: 10px;">Chaque argument CAP doit répondre à une motivation SONCASE identifiée pendant la découverte. Ce n'est pas toi qui décides quel argument faire — c'est le profil du client qui le dicte.</p>
+    <div style="background: var(--grey); border-radius: 10px; padding: 14px; font-size: 13.5px;">
+      <strong>Exemple :</strong> Client à dominante <strong>Sécurité</strong> → argue sur le carter aluminium (C) + résistance aux chocs (A) + garantie 2 ans + brochure (P)<br>
+      Client à dominante <strong>Argent</strong> → argue sur le diamètre de coupe (C) + temps de tonte réduit (A) + calculateur de temps gagné (P)
+    </div>
+  </div>
+
+  <!-- ─── TYPES DE QUESTIONS ─── -->
+  <div class="divider"></div>
+  <div class="section-label">Phase de découverte</div>
+  <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 16px;">Les types de questions — la boîte à outils du TC</div>
+
+  <table class="criteria-table" style="margin-bottom: 20px;">
+    <tr>
+      <th style="width: 18%;">Type</th>
+      <th style="width: 22%;">Définition</th>
+      <th style="width: 30%;">Exemple concret</th>
+      <th style="width: 30%;">Quand l'utiliser ?</th>
+    </tr>
+    <tr>
+      <td><strong>🔓 Question ouverte</strong></td>
+      <td>Invite à une réponse libre et longue. Commence par : Qui, Quoi, Comment, Pourquoi, Quand, Où, Combien</td>
+      <td>"Pouvez-vous me décrire l'utilisation que vous faites de votre tondeuse actuelle ?"</td>
+      <td>Début de l'entretien, phase de découverte — pour faire parler le client</td>
+    </tr>
+    <tr>
+      <td><strong>🔒 Question fermée</strong></td>
+      <td>Réponse Oui / Non ou un chiffre précis. Permet de valider ou confirmer</td>
+      <td>"Avez-vous déjà une tondeuse autoportée ?" "Votre terrain fait bien 2 000 m² ?"</td>
+      <td>Valider une information, confirmer un accord, tester le closing</td>
+    </tr>
+    <tr>
+      <td><strong>↩️ Question de reformulation</strong></td>
+      <td>Reprendre ce que le client vient de dire pour valider la compréhension</td>
+      <td>"Si je comprends bien, vous cherchez une solution qui fonctionne en continu sur un terrain pentu — c'est bien ça ?"</td>
+      <td>Après la découverte, avant l'argumentation — montre l'écoute active</td>
+    </tr>
+    <tr>
+      <td><strong>🪞 Question miroir</strong></td>
+      <td>Répéter les derniers mots du client sous forme interrogative pour l'inciter à développer</td>
+      <td>Client : "Je cherche quelque chose de fiable." TC : "De fiable ?"</td>
+      <td>Pour approfondir sans couper l'élan du client</td>
+    </tr>
+    <tr>
+      <td><strong>🎯 Question alternative</strong></td>
+      <td>Proposer deux options — les deux sont favorables au TC</td>
+      <td>"Vous préférez un règlement comptant avec escompte, ou un crédit 30 jours ?"</td>
+      <td>Pour orienter vers une décision, lors du closing ou du choix produit</td>
+    </tr>
+    <tr>
+      <td><strong>🔄 Question ricochet</strong></td>
+      <td>Renvoyer la question à un tiers ou au client lui-même</td>
+      <td>Client : "C'est quoi la meilleure option selon vous ?" TC : "Selon vos contraintes terrain, qu'est-ce qui vous semble prioritaire ?"</td>
+      <td>Pour recentrer sur les besoins du client sans imposer sa réponse</td>
+    </tr>
+  </table>
+
+  <div class="card card-accent-left" style="margin-bottom: 24px;">
+    <h3>📐 QQOQCCP — Le cadre de la découverte</h3>
+    <p style="margin-bottom: 10px;">Méthode mnémotechnique pour structurer les questions de découverte et ne rien oublier :</p>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px;">
+      <div style="background: var(--blue-light); border-radius: 8px; padding: 10px; text-align: center;"><strong style="display:block; font-size:18px; color: var(--blue);">Qui</strong>Interlocuteur, décideur, utilisateur</div>
+      <div style="background: var(--blue-light); border-radius: 8px; padding: 10px; text-align: center;"><strong style="display:block; font-size:18px; color: var(--blue);">Quoi</strong>Quel besoin, quel produit</div>
+      <div style="background: var(--blue-light); border-radius: 8px; padding: 10px; text-align: center;"><strong style="display:block; font-size:18px; color: var(--blue);">Où</strong>Lieu d'utilisation, zone géographique</div>
+      <div style="background: var(--blue-light); border-radius: 8px; padding: 10px; text-align: center;"><strong style="display:block; font-size:18px; color: var(--blue);">Quand</strong>Délai, fréquence, urgence</div>
+      <div style="background: var(--olive-light); border-radius: 8px; padding: 10px; text-align: center;"><strong style="display:block; font-size:18px; color: var(--olive-dark);">Comment</strong>Mode d'utilisation, contraintes</div>
+      <div style="background: var(--olive-light); border-radius: 8px; padding: 10px; text-align: center;"><strong style="display:block; font-size:18px; color: var(--olive-dark);">Combien</strong>Budget, quantité, surface</div>
+      <div style="background: var(--olive-light); border-radius: 8px; padding: 10px; text-align: center;"><strong style="display:block; font-size:18px; color: var(--olive-dark);">Pourquoi</strong>Motivations, raisons du changement</div>
+      <div style="background: var(--grey); border-radius: 8px; padding: 10px; text-align: center; color: var(--grey-dark);"><em>+ Entonnoir : large → précis</em></div>
+    </div>
+  </div>
+
+  <!-- ─── REFORMULATION ─── -->
+  <div class="divider"></div>
+  <div class="section-label">Technique clé de l'entretien</div>
+  <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 16px;">La reformulation — 3 types à connaître</div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 24px;">
+    <div class="card card-accent-left">
+      <h3>🔁 Reformulation reflet</h3>
+      <p style="font-size: 13.5px; margin-bottom: 8px;">Répéter fidèlement ce que le client a dit, avec ses propres mots. Montre l'écoute.</p>
+      <div style="background: var(--blue-light); border-radius: 8px; padding: 10px; font-size: 13px; color: var(--blue-dark);">
+        Client : "Mon équipe passe trop de temps sur l'entretien."<br>
+        TC : "Vous me dites que le temps consacré à l'entretien est trop important pour votre équipe."
+      </div>
+    </div>
+    <div class="card card-accent-olive">
+      <h3>🧠 Reformulation résumé</h3>
+      <p style="font-size: 13.5px; margin-bottom: 8px;">Synthétiser les points clés de la découverte avant d'argumenter. Valide la compréhension globale.</p>
+      <div style="background: var(--olive-light); border-radius: 8px; padding: 10px; font-size: 13px; color: var(--olive-dark);">
+        "Si je vous ai bien compris, vous cherchez une solution robuste pour 2 500 m² avec du dénivelé, qui ne nécessite pas de maintenance hebdomadaire — c'est bien ça ?"
+      </div>
+    </div>
+    <div class="card card-accent-red">
+      <h3>✨ Reformulation valorisante</h3>
+      <p style="font-size: 13.5px; margin-bottom: 8px;">Reprendre le besoin du client en le reformulant de façon positive et orientée solution.</p>
+      <div style="background: #fdecea; border-radius: 8px; padding: 10px; font-size: 13px; color: #c0392b;">
+        Client : "Je veux éviter les pannes en pleine saison."<br>
+        TC : "Vous souhaitez une solution fiable à 100% pendant les périodes de forte activité — c'est exactement ce que notre gamme professionnelle garantit."
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TRAITEMENT OBJECTIONS ─── -->
+  <div class="divider"></div>
+  <div class="section-label">Compétence clé de l'E5</div>
+  <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 16px;">Traitement des objections — méthodes et réflexes</div>
+
+  <div class="card" style="margin-bottom: 16px;">
+    <h3>🧱 Méthode CRAC — La méthode universelle</h3>
+    <p style="margin-bottom: 12px;">La méthode CRAC est la méthode de référence pour traiter <strong>toute objection</strong> de façon professionnelle :</p>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;">
+      <div style="background: var(--blue); color: white; border-radius: 10px; padding: 14px; text-align: center;">
+        <div style="font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 4px;">C</div>
+        <div style="font-weight: 700; font-size: 13px; margin-bottom: 4px;">Creuser</div>
+        <div style="font-size: 12px; opacity: 0.88;">Comprendre l'origine réelle de l'objection. "Qu'est-ce qui vous fait dire ça ?"</div>
+      </div>
+      <div style="background: var(--blue-dark); color: white; border-radius: 10px; padding: 14px; text-align: center;">
+        <div style="font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 4px;">R</div>
+        <div style="font-weight: 700; font-size: 13px; margin-bottom: 4px;">Reformuler</div>
+        <div style="font-size: 12px; opacity: 0.88;">Reformuler l'objection pour montrer qu'on a compris et l'isoler. "Si je comprends bien, votre préoccupation c'est…"</div>
+      </div>
+      <div style="background: var(--olive-dark); color: white; border-radius: 10px; padding: 14px; text-align: center;">
+        <div style="font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 4px;">A</div>
+        <div style="font-weight: 700; font-size: 13px; margin-bottom: 4px;">Argumenter</div>
+        <div style="font-size: 12px; opacity: 0.88;">Répondre avec un argument CAP adapté à la motivation SONCASE identifiée</div>
+      </div>
+      <div style="background: var(--olive); color: var(--dark); border-radius: 10px; padding: 14px; text-align: center;">
+        <div style="font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 4px;">C</div>
+        <div style="font-weight: 700; font-size: 13px; margin-bottom: 4px;">Contrôler</div>
+        <div style="font-size: 12px;">Vérifier que l'objection est bien levée. "Est-ce que ça répond à votre préoccupation ?"</div>
+      </div>
+    </div>
+    <div style="background: var(--grey); border-radius: 10px; padding: 14px; font-size: 13.5px;">
+      <strong>Exemple complet (objection prix) :</strong><br>
+      <strong>C</strong> — "Qu'est-ce qui vous semble cher dans notre offre ?" <br>
+      <strong>R</strong> — "Si je comprends bien, l'écart de 125€ par rapport au concurrent vous interroge sur la valeur de notre produit — c'est ça ?"<br>
+      <strong>A</strong> — "Sur 5 ans, le moteur concurrent vous coûte 347€ en remplacements. Le nôtre : 230€ une fois. C'est 117€ d'économie et zéro arrêt de production."<br>
+      <strong>C</strong> — "Est-ce que cette projection répond à votre question sur le prix ?"
+    </div>
+  </div>
+
+  <!-- ─── TRAITEMENT OBJECTION PRIX ─── -->
+  <div class="card card-accent-olive" style="margin-bottom: 24px;">
+    <h3>💰 Traitement spécifique de l'objection PRIX</h3>
+    <p style="margin-bottom: 12px;">L'objection prix est la plus fréquente. Elle se traite rarement en baissant le prix. Voici les techniques professionnelles :</p>
+    <div class="step-flow" style="gap: 8px;">
+      <div class="step-item">
+        <div class="step-num olive">1</div>
+        <div class="step-content">
+          <div class="step-title">Le TCO (coût total de possession)</div>
+          <div class="step-desc">Montrer que le prix d'achat n'est pas le bon indicateur. Comparer sur la durée de vie (voir définition TCO).</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num olive">2</div>
+        <div class="step-content">
+          <div class="step-title">L'isolation du prix</div>
+          <div class="step-desc">"En dehors du prix, est-ce que notre solution vous convient sur tous les autres points ?" → Si oui, seul le prix pose problème. Beaucoup plus facile à traiter.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num olive">3</div>
+        <div class="step-content">
+          <div class="step-title">La ventilation du prix</div>
+          <div class="step-desc">"230€ pour 5 ans, c'est 46€ par an, soit moins de 4€ par mois pour un équipement professionnel garanti." → Rendre le prix concret et relatif.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num olive">4</div>
+        <div class="step-content">
+          <div class="step-title">La mise en valeur différentielle</div>
+          <div class="step-desc">Lister les éléments que l'offre concurrente n'a pas : IP55 vs IP54, fonctionnement 24h/24, visserie inox, stock disponible 24-72h, conseil technique… La différence de prix s'explique par des différences réelles.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num olive">5</div>
+        <div class="step-content">
+          <div class="step-title">La concession conditionnelle (dernier recours)</div>
+          <div class="step-desc">"Si je vous propose une remise de X% en contrepartie d'une commande de Y unités, est-ce qu'on peut conclure aujourd'hui ?" → Ne jamais concéder sans contrepartie.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── AUTRES OBJECTIONS ─── -->
+  <div class="card card-accent-left" style="margin-bottom: 24px;">
+    <h3>🛡️ Autres objections fréquentes et comment les traiter</h3>
+    <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px;">
+      <tr style="background: var(--blue-light);">
+        <th style="padding: 10px; text-align: left; color: var(--blue-dark);">Objection</th>
+        <th style="padding: 10px; text-align: left; color: var(--blue-dark);">Type</th>
+        <th style="padding: 10px; text-align: left; color: var(--blue-dark);">Comment répondre</th>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--grey);">
+        <td style="padding: 10px;">"J'ai besoin de réfléchir"</td>
+        <td style="padding: 10px; color: var(--grey-dark);">Prétexte ou hésitation réelle</td>
+        <td style="padding: 10px;">Creuser : "Quelle est la question qui vous retient ?" → Identifier le vrai frein</td>
+      </tr>
+      <tr style="background: #f9f9f8; border-bottom: 1px solid var(--grey);">
+        <td style="padding: 10px;">"Je dois en parler à mon responsable"</td>
+        <td style="padding: 10px; color: var(--grey-dark);">Problème de décision</td>
+        <td style="padding: 10px;">Demander un RDV commun avec le décideur, envoyer une proposition écrite solide</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--grey);">
+        <td style="padding: 10px;">"Votre concurrent fait mieux"</td>
+        <td style="padding: 10px; color: var(--grey-dark);">Objection concurrence</td>
+        <td style="padding: 10px;">Ne jamais dénigrer le concurrent. Questionner sur les éléments précis, puis montrer les différences objectives (comparatif)</td>
+      </tr>
+      <tr style="background: #f9f9f8; border-bottom: 1px solid var(--grey);">
+        <td style="padding: 10px;">"On est satisfait de notre fournisseur"</td>
+        <td style="padding: 10px; color: var(--grey-dark);">Satisfaction existante</td>
+        <td style="padding: 10px;">"C'est une bonne nouvelle. Qu'est-ce qui vous amènerait à comparer les offres ?" → Ouvrir une brèche sans attaquer</td>
+      </tr>
+      <tr>
+        <td style="padding: 10px;">"Ce n'est pas le bon moment"</td>
+        <td style="padding: 10px; color: var(--grey-dark);">Timing défavorable</td>
+        <td style="padding: 10px;">Valider et prendre un RDV de suivi précis. Ne jamais partir sans date concrète.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ─── AUTRES TERMES CLÉS ─── -->
+  <div class="divider"></div>
+  <div class="section-label">Glossaire général</div>
+  <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 16px;">Autres termes clés de l'E5 à maîtriser</div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;">
+    <div class="card">
+      <h3>🏢 Centre d'achat</h3>
+      <p style="font-size: 13.5px;">Ensemble des personnes qui interviennent dans une décision d'achat. Rôles : <strong>Prescripteur</strong> (recommande), <strong>Décideur</strong> (tranche), <strong>Acheteur</strong> (commande), <strong>Utilisateur</strong> (se sert du produit), <strong>Filtre</strong> (contrôle l'accès).</p>
+    </div>
+    <div class="card">
+      <h3>🎯 Risque affaires vs Risque client</h3>
+      <p style="font-size: 13.5px;"><strong>Risque client</strong> = non-paiement (solvabilité, insolvabilité, impayé, découvert). <strong>Risque affaires</strong> = ne pas conclure la vente (concurrence, prospect inconnu, défaillances du TC, délai de décision long).</p>
+    </div>
+    <div class="card">
+      <h3>📊 PESTEL</h3>
+      <p style="font-size: 13.5px;">Analyse de l'environnement technico-commercial : <strong>P</strong>olitique, <strong>É</strong>conomique, <strong>S</strong>ocial, <strong>T</strong>echnologique, <strong>E</strong>nvironnemental, <strong>L</strong>égal. Sert à contextualiser le marché dans lequel s'inscrit la négociation.</p>
+    </div>
+    <div class="card">
+      <h3>📝 BDC / Devis</h3>
+      <p style="font-size: 13.5px;"><strong>BDC</strong> (Bon De Commande) = document contractuel signé par le client qui formalise l'accord. <strong>Devis</strong> = proposition chiffrée non encore signée. L'objectif du closing est d'obtenir l'un ou l'autre.</p>
+    </div>
+    <div class="card">
+      <h3>🔒 Closing</h3>
+      <p style="font-size: 13.5px;">Phase de conclusion de la vente. Techniques : question alternative ("Vous préférez livraison semaine 3 ou 4 ?"), résumé des bénéfices + demande directe ("On valide sur cette base ?"), urgence réelle ("L'offre promo se termine vendredi").</p>
+    </div>
+    <div class="card">
+      <h3>📋 Plan de découverte</h3>
+      <p style="font-size: 13.5px;">Document préparé avant l'entretien listant les questions à poser pour comprendre les besoins du client. Structuré en entonnoir : confirmer ce qu'on sait → explorer ce qu'on ignore → identifier les motivations SONCASE.</p>
+    </div>
+    <div class="card">
+      <h3>💼 Stratégie gagnant/gagnant</h3>
+      <p style="font-size: 13.5px;">Approche de négociation où les deux parties trouvent un accord satisfaisant. Le TC ne cherche pas à "gagner sur" le client mais à trouver la solution qui répond vraiment aux besoins du client tout en atteignant ses objectifs commerciaux.</p>
+    </div>
+    <div class="card">
+      <h3>🔄 CRM</h3>
+      <p style="font-size: 13.5px;"><strong>Customer Relationship Management</strong> — logiciel de gestion de la relation client. Permet de suivre les prospects, clients, historiques de commandes, relances prévues. Indispensable pour le suivi post-entretien (A1.4.T6).</p>
+    </div>
+    <div class="card">
+      <h3>📐 Méthode de l'entonnoir</h3>
+      <p style="font-size: 13.5px;">Technique de questionnement qui part du général vers le particulier. D'abord des questions ouvertes larges ("Décrivez votre activité"), puis de plus en plus précises ("Quelle surface exactement ?"), pour cerner le besoin sans brusquer.</p>
+    </div>
+    <div class="card">
+      <h3>🤝 Démarche collaborative</h3>
+      <p style="font-size: 13.5px;">Critère officiel E5 (Situation 1). Signifie que tu as adopté une posture de conseil plutôt que de vente forcée : tu écoutes, tu découvres les besoins, tu proposes une solution adaptée — pas une solution générique.</p>
+    </div>
+  </div>
+
+  <div class="alert success">
+    <div class="alert-icon">🧠</div>
+    <div class="alert-body">
+      <strong>Astuce mémo — retiens ces enchaînements</strong>
+      QQOQCCP → découvrir → SONCASE → identifier le mobile → CAP → argumenter → CRAC → traiter l'objection → Closing → formaliser → Suivi. C'est le fil conducteur de tout entretien TC. Si tu le maîtrises, tu maîtrises l'E5.
+    </div>
+  </div>
+
+</div>
+
+</div><!-- end .container -->
+
+<!-- ─── FOOTER ─── -->
+<div class="footer">
+  <strong>Pôle Sup' Marcel Callo</strong> — Guide BTS Blanc E5 · BTS CCST · Usage pédagogique interne · Session 2026<br>
+  21 Avenue Étienne Gascon, 35600 Redon · <a href="https://www.polesupcallo.bzh">www.polesupcallo.bzh</a>
+</div>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  const btns = document.querySelectorAll('.tab-btn');
+  const map = {'comprendre':0, 'situation1':1, 'situation2':2, 'criteres':3, 'checklist':4, 'lexique':5};
+  btns[map[id]].classList.add('active');
+}
+</script>
+
+</body>
+</html>
